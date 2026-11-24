@@ -27,43 +27,28 @@ minimumReleaseAgeExclude:
   - postcss-reduce-transforms@8.0.4
   - postcss-unique-selectors@8.0.4
   - stylehacks@8.0.4
-  - '@csstools/color-helpers@6.1.2'
-  - '@csstools/css-tokenizer@4.0.2'
   - '@csstools/postcss-nested-calc@5.0.2'
-  - '@csstools/postcss-syntax-descriptor-syntax-production@2.0.1'
   - '@csstools/selector-resolve-nested@4.0.2'
   - postcss-pseudo-class-any-link@11.0.1
   - socket.io-client@4.8.4
   - '@nuxt/devtools-kit@3.4.4'
-  - '@nuxt/devtools-wizard@3.4.4'
-  - '@nuxt/devtools@3.4.4'
-  - '@csstools/css-color-parser@4.2.7'
   - '@csstools/postcss-alpha-function@2.0.17'
-  - '@csstools/postcss-color-function-display-p3-linear@2.0.16'
   - '@csstools/postcss-color-function@5.0.16'
-  - '@csstools/postcss-color-mix-function@4.0.16'
-  - '@csstools/postcss-color-mix-variadic-function-arguments@2.0.16'
-  - '@csstools/postcss-content-alt-text@3.0.8'
-  - '@csstools/postcss-contrast-color-function@3.0.16'
-  - '@csstools/postcss-gamut-mapping@3.0.16'
-  - '@csstools/postcss-gradients-interpolation-method@6.0.16'
-  - '@csstools/postcss-hwb-function@5.0.16'
   - '@csstools/postcss-ic-unit@5.0.6'
-  - '@csstools/postcss-image-function@1.0.7'
-  - '@csstools/postcss-light-dark-function@3.0.8'
-  - '@csstools/postcss-logical-viewport-units@4.0.4'
-  - '@csstools/postcss-oklab-function@5.0.16'
   - '@csstools/postcss-progressive-custom-properties@5.1.5'
-  - '@csstools/postcss-relative-color-syntax@4.0.16'
   - '@vue/language-core@3.3.14'
   - open-graph-scraper@6.13.0
-  - postcss-color-functional-notation@8.0.16
   - postcss-double-position-gradients@7.0.6
-  - postcss-lab-function@8.0.16
-  - postcss-preset-env@11.6.2
   - vue-tsc@3.3.14
-  - '@nuxt/ui@4.12.2'
-  - lint-staged@17.6.1
+  - '@nuxt/kit@4.7.0'
+  - '@nuxt/nitro-server@4.7.0'
+  - '@nuxt/nitro-v3-server@4.7.0'
+  - '@nuxt/schema@4.7.0'
+  - '@nuxt/vite-builder@4.7.0'
+  - '@nuxt/vite-server@4.7.0'
+  - '@vercel/nft@1.11.12'
+  - nitropack@2.14.0
+  - nuxt@4.7.0
 # lockfile から消えた版を minimumReleaseAgeExclude / trustPolicyExclude から自動で外す(pnpm 11.22+)
 minimumReleaseAgeExcludePrune: true
 
@@ -107,7 +92,7 @@ overrides:
   '@intlify/devtools-types': ^11.4.14
   '@intlify/message-compiler': ^11.4.14
   '@intlify/shared': ^11.4.14
-  '@nuxt/content': 3.16.2
+  '@nuxt/content': 3.17.0
   # セキュリティ: Snyk指摘のcritical対応 (handlebars: JS注入, shell-quote: エスケープ不備)
   # 以下は pnpm audit(npm advisory DB) 由来。いずれも同一メジャー内のパッチ
   # 更新で解決するため、メジャーを跨がないようレンジを区切って指定する。
@@ -149,7 +134,7 @@ overrides:
   # esbuild: 開発サーバへの任意リクエスト送信(<=0.24.2)と Windows での
   # 任意ファイル読み取り(0.27.3〜0.28.0)。いずれも開発サーバ限定で本番成果物に
   # 影響はないが、複数系統がツリーに居るため 0.28.1 に統一する。
-  esbuild: ^0.28.1
+  esbuild: ^0.28.2
   # express-rate-limit: レート制限の回避
   express-rate-limit@^8.0.0: ^8.2.2
   # fast-uri: URIパースのReDoS。3.1.5 で Interpretation Conflict も解消。
@@ -269,7 +254,7 @@ overrides:
   # path-to-regexp: パターンのReDoS。0系と8系が同居する
   path-to-regexp@^0.1.0: ^0.1.13
   path-to-regexp@^8.0.0: ^8.4.0
-  postcss: ^8.5.23
+  postcss: ^8.5.33
   # postcss-selector-parser: SNYK の Inefficient Algorithmic Complexity (7.1.5 以前)。
   # 2026-10-08: 7.1.6 で解消。postcss 系プラグインが牽引する推移的依存。
   postcss-selector-parser: ^7.1.6
@@ -297,7 +282,7 @@ overrides:
   # 2026-10-08: 1.6.3 以降で解消。nuxt (@nuxt/vite-builder) が牽引する推移的依存。
   # 2026-10-31: 1.6.11 で GHSA-9wx9-5pv9-3349(RegExp のソースによるスクリプト注入)と
   # GHSA-f86p-h4j2-7qgj(typed array の constructor プロパティ経由のコード注入)に対応。
-  seroval: ^1.6.11
+  seroval: ^1.8.2
   # 2026-09-10: 0.35.4 で GHSA-rgj7-g3m4-5g8c (Heap Overflow) に対応。
   # 2026-10-08: 0.35.5 で Use After Free (Snyk) に対応。
   sharp: ^0.35.5
@@ -333,7 +318,7 @@ overrides:
   # 「No remediation available yet」だったが、修正版は 11-05 に出ていた。pnpm audit は undici を拾わないので lockfile で確かめる。
   undici@^6.0.0: ^6.29.1
   undici@^7.0.0: ^7.30.2
-  undici@^8.0.0: ^8.12.4
+  undici@^8.0.0: ^8.13.1
   # uuid: v3/v5/v6 で buf 指定時の境界チェック漏れ。@lhci/cli 経由。
   # v11 は名前付きエクスポートのみだが require("uuid") 形式なので影響なし。
   uuid: ^11.1.1
@@ -355,7 +340,7 @@ overrides:
   # pnpm-lock.yaml 上の peerDependencies 宣言ごと書き換えるため、非互換な
   # パッケージも「充足」と表示される。`pnpm check:vite-peers` で上流の宣言と
   # 突き合わせること（scripts/check-vite-peers.ts の冒頭に経緯あり）。
-  vite@^7.0.0: ^8.1.5
+  vite@^7.0.0: ^8.3.8
   # vue-i18n: 上の @intlify/* と同じ(GHSA-83rm-6c8r-g728)。
   vue-i18n: ^11.4.14
   ws@7: ^7.5.13

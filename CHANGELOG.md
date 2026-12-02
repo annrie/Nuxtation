@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v4.5.27
+
+[compare changes](https://github.com/annrie/Nuxtation/compare/v4.5.26...v4.5.27)
+
+### 📦 ビルド
+
+- **deps:** ⬆️ @antfu/eslint-config を 10 へ更新 / bump @antfu/eslint-config to 10 ([afe43e4](https://github.com/annrie/Nuxtation/commit/afe43e4))
+- **deps:** ⬆️ @nuxt/devtools を 4.2.0 へ更新 / bump @nuxt/devtools to 4.2.0 ([56a2f01](https://github.com/annrie/Nuxtation/commit/56a2f01))
+- **deps:** ⬆️ @nuxt/fonts を 1.2.0 へ更新 / bump @nuxt/fonts to 1.2.0 ([e3c7b49](https://github.com/annrie/Nuxtation/commit/e3c7b49))
+- **deps:** ⬆️ @nuxt/cli を 4.0.3 へ更新 / bump @nuxt/cli to 4.0.3 ([3547022](https://github.com/annrie/Nuxtation/commit/3547022))
+- **deps:** ⬆️ @vite-pwa/nuxt を 2.0.1 へ更新 / bump @vite-pwa/nuxt to 2.0.1 ([2b8e450](https://github.com/annrie/Nuxtation/commit/2b8e450))
+- **deps:** ⬆️ vitest と @vitest/ui を 5.1.0 へ更新 / bump vitest and @vitest/ui to 5.1.0 ([6d105cf](https://github.com/annrie/Nuxtation/commit/6d105cf))
+- **deps:** 🔒 hono 4.13.19・@hono/node-server 2.1.9・fast-xml-parser 5.12.1 へ override を引き上げ ([07ed2de](https://github.com/annrie/Nuxtation/commit/07ed2de))
+- **deps:** ⬆️ nuxt 4.7.0・@nuxt/content 3.17.0・@nuxt/ui 4.13.0 ほか minor/patch 一括更新 ([2fca3b3](https://github.com/annrie/Nuxtation/commit/2fca3b3))
+- **deps:** ⬆️ nuxt 4.7.1 に上げ、cross-spawn を 7.1.2 に寄せる / Bump nuxt to 4.7.1 and force cross-spawn 7.1.2 ([49e2e95](https://github.com/annrie/Nuxtation/commit/49e2e95))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v4.5.26
 
 [compare changes](https://github.com/annrie/Nuxtation/compare/v4.5.25...v4.5.26)

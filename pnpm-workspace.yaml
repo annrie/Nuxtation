@@ -40,15 +40,8 @@ minimumReleaseAgeExclude:
   - open-graph-scraper@6.13.0
   - postcss-double-position-gradients@7.0.6
   - vue-tsc@3.3.14
-  - '@nuxt/kit@4.7.0'
-  - '@nuxt/nitro-server@4.7.0'
-  - '@nuxt/nitro-v3-server@4.7.0'
-  - '@nuxt/schema@4.7.0'
-  - '@nuxt/vite-builder@4.7.0'
-  - '@nuxt/vite-server@4.7.0'
   - '@vercel/nft@1.11.12'
   - nitropack@2.14.0
-  - nuxt@4.7.0
 # lockfile から消えた版を minimumReleaseAgeExclude / trustPolicyExclude から自動で外す(pnpm 11.22+)
 minimumReleaseAgeExcludePrune: true
 
@@ -130,6 +123,8 @@ overrides:
   # 背後の ArrayBuffer 全体を出力し共有メモリプールの無関係なデータが漏れる。修正版 5.9.3) と
   # SNYK-JS-DEVALUE-19883911 (CVE-2026-81176、不正入力による DoS。修正版 5.9.1) に対応。
   # 6系はメジャーのため上げない。
+  # cross-spawn: 7.0.6 に Windows のコマンド注入(GHSA-ghv9-86vm-4v8m 重大・GHSA-w3gc-668g-rf8f 高)。7.1.1 で両方直り、7.1.2 はその不具合修正。2026-12-02 の Snyk
+  cross-spawn@^7.0.0: ^7.1.2
   devalue@^5.0.0: ^5.9.4
   # esbuild: 開発サーバへの任意リクエスト送信(<=0.24.2)と Windows での
   # 任意ファイル読み取り(0.27.3〜0.28.0)。いずれも開発サーバ限定で本番成果物に

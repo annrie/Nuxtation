@@ -85,7 +85,7 @@ const limitedDescription = computed(() => {
         {{ limitedDescription }}
       </p>
       <div class="featured-button-wrapper">
-        <BaseButton variant="cta" :href="destination" :target="target" :aria-label="`${limitedTitle}を読む`">
+        <BaseButton variant="cta" :href="destination" :target="target" :aria-label="`読んでみる：${limitedTitle}`">
           <span>読んでみる</span>
           <Icon name="lucide:arrow-right" class="button-icon" />
         </BaseButton>

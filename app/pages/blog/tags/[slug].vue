@@ -150,7 +150,7 @@ useSchemaOrg([
             :to="`/blog/tags/${tag}`"
             class="tag"
             :class="{ 'tag--active': slug === tag }"
-            :aria-label="`${tag}タグの記事を表示`"
+            :aria-label="`${tag} タグの記事を表示`"
             :aria-current="slug === tag ? 'page' : undefined"
           >
             #{{ tag }}

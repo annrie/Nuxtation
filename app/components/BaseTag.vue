@@ -6,7 +6,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const computedAriaLabel = computed(() => `${props.label}タグの記事一覧へ移動`)
+const computedAriaLabel = computed(() => `${props.label} タグの記事一覧へ移動`)
 
 const isLink = computed(() => Boolean(props.href))
 </script>

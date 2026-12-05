@@ -78,7 +78,7 @@ const safeAlt = computed(() => props.item.title || '記事の画像')
           </p>
           <HomeTagList :tags="item.tags" section="blog" variant="blog" />
           <div class="button-wrapper">
-            <BaseButton variant="cta" :href="destination" :target="target" aria-label="`${limitedTitle}を読む`">
+            <BaseButton variant="cta" :href="destination" :target="target" :aria-label="`読んでみる：${limitedTitle}`">
               <span>読んでみる</span>
               <Icon name="lucide:arrow-right" class="button-icon" />
             </BaseButton>

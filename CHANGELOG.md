@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v4.5.28
+
+[compare changes](https://github.com/annrie/Nuxtation/compare/v4.5.27...v4.5.28)
+
+### 🐛 バグ修正
+
+- ♿ 名前を見える文字で始め、評価されない aria-label を直す / Start accessible names with the visible text ([aa25e22](https://github.com/annrie/Nuxtation/commit/aa25e22))
+
+### 📦 ビルド
+
+- **deps:** 🔒️ undici 6.29.2 / 7.30.5 / 8.14.1・ws・tar・domutils の override を引き上げ ([9f7f5eb](https://github.com/annrie/Nuxtation/commit/9f7f5eb))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v4.5.27
 
 [compare changes](https://github.com/annrie/Nuxtation/compare/v4.5.26...v4.5.27)

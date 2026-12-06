@@ -126,6 +126,11 @@ overrides:
   # cross-spawn: 7.0.6 に Windows のコマンド注入(GHSA-ghv9-86vm-4v8m 重大・GHSA-w3gc-668g-rf8f 高)。7.1.1 で両方直り、7.1.2 はその不具合修正。2026-12-02 の Snyk
   cross-spawn@^7.0.0: ^7.1.2
   devalue@^5.0.0: ^5.9.4
+  # domutils: 4.0.2 に getFeed() の入れ子項目による増幅(GHSA-67qx-9g9r-35qr)と removeSubsets() の
+  #   二乗時間(GHSA-42h4-gpjh-8xhf)。4.1.0 で修正。4.1.2 は dom-serializer ^3.2.0 を連れてきて、
+  #   dom-serializer 3.1.1 の GHSA-q2fm-67v7-6h8w も消える。comark → htmlparser2 12 経由。
+  #   3.x(cheerio・css-select 経由)は修正版がなく上流待ち。2026-12-06 の Snyk
+  domutils@^4.0.0: ^4.1.2
   # esbuild: 開発サーバへの任意リクエスト送信(<=0.24.2)と Windows での
   # 任意ファイル読み取り(0.27.3〜0.28.0)。いずれも開発サーバ限定で本番成果物に
   # 影響はないが、複数系統がツリーに居るため 0.28.1 に統一する。
@@ -292,7 +297,9 @@ overrides:
   # に対応。4.1.0 は sax 1.6.1 固定で XML 検証が厳格化されるため generate で検証済み。
   svgo@^4.0.0: ^4.1.0
   # tar: 展開時のDoS/パス解釈差異(CRITICAL 含む)
-  tar@^7.0.0: ^7.5.21
+  # 2026-12-06: 7.5.24 へ。12-02 以降の tar の指摘(GHSA-rgjp-p5j7-w36x ほか)は 8.0.0 でしか直らないが、
+  #   node-gyp 13.1.0 も ^7.5.7 を求めるので 8 は押し付けない(上流待ち)
+  tar@^7.0.0: ^7.5.24
   # tinypool: worker のオプション経由の Prototype Pollution → RCE (GHSA-5gmw-xhrv-c9v3 / GHSA-85c8-ppgw-ccpr、
   # Critical、修正版 2.1.2)。2026-10-24 追加。eslint-plugin-format → oxfmt 経由の dev のみ。
   tinypool@^2.0.0: ^2.1.2
@@ -311,9 +318,12 @@ overrides:
   # integrity の空白による SRI 回避 GHSA-r4pc-4jcp-7pqc、cache interceptor の未処理例外 GHSA-3g9m-rv3r-w5w2
   # ほか 3 件)に合わせて 7 系 / 8 系の下限を 7.30.2 / 8.12.4 へ(6 系は対象外)。Snyk の通知は今回も
   # 「No remediation available yet」だったが、修正版は 11-05 に出ていた。pnpm audit は undici を拾わないので lockfile で確かめる。
-  undici@^6.0.0: ^6.29.1
-  undici@^7.0.0: ^7.30.2
-  undici@^8.0.0: ^8.13.1
+  # 2026-12-06: 12-04 の一括修正(リダイレクトで TLS の servername が引き継がれる GHSA-fgj4-8x8v-fqhm
+  #   ほか、8 系で 13 件。Snyk は Critical 3 件)に合わせて 6.29.2 / 7.30.4 / 8.14.1 へ。Snyk は今回も
+  #   「修正の手段なし」と表示したが、修正版は 12-04 に出ていた。
+  undici@^6.0.0: ^6.29.2
+  undici@^7.0.0: ^7.30.4
+  undici@^8.0.0: ^8.14.1
   # uuid: v3/v5/v6 で buf 指定時の境界チェック漏れ。@lhci/cli 経由。
   # v11 は名前付きエクスポートのみだが require("uuid") 形式なので影響なし。
   uuid: ^11.1.1
@@ -338,10 +348,11 @@ overrides:
   vite@^7.0.0: ^8.3.8
   # vue-i18n: 上の @intlify/* と同じ(GHSA-83rm-6c8r-g728)。
   vue-i18n: ^11.4.14
-  ws@7: ^7.5.13
+  # ws: 自動 pong の無制限なメモリ消費(GHSA-37g9-w4hg-h9qr、High)。7.5.14 / 8.23.0 で修正。2026-12-06
+  ws@7: ^7.5.14
   # ws CVE-2026-48779 (fragment枯渇によるOOM) 対応。7系は7.5.11でバックポート修正、
   # 8系は8.21.0で修正されたが対策が不完全だったため8.21.1を要求する
-  ws@8: ^8.21.1
+  ws@8: ^8.23.1
   # zod: 制約付きの巨大なコレクションの検証でメモリ枯渇 (GHSA-mrhx-c7xc-m3w5、High、修正版 4.6.6)。
   # 2026-10-24 に ^4.4.3 から引き上げ。下の「修正版なし」の zod は SNYK-JS-ZOD-20510278 で別の指摘。
   zod: ^4.6.6

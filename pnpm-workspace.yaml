@@ -118,7 +118,7 @@ overrides:
   # compression: 途中で切断されたレスポンスによるメモリリーク DoS (GHSA-vc2v-76pw-4v95、修正版 1.8.2)。
   # 2026-10-24 追加。@lhci/cli (dev) と、@nuxt/cli 経由の serve (preview 用) が牽引する。
   compression@^1.0.0: ^1.8.2
-  # devalue: nuxt 本体(@nuxt/nitro-server)と @nuxt/hints が 5.9.0 を牽引。
+  # devalue: nuxt 本体(@nuxt/nitro-server)が 5.9.0 を牽引する。
   # 2026-09-25: 5.9.4 で SNYK-JS-DEVALUE-20044498 (CVE-2026-92708、Buffer のシリアライズで
   # 背後の ArrayBuffer 全体を出力し共有メモリプールの無関係なデータが漏れる。修正版 5.9.3) と
   # SNYK-JS-DEVALUE-19883911 (CVE-2026-81176、不正入力による DoS。修正版 5.9.1) に対応。

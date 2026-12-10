@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v4.5.29
+
+[compare changes](https://github.com/annrie/Nuxtation/compare/v4.5.28...v4.5.29)
+
+### 📦 ビルド
+
+- **deps:** ⬆️ isomorphic-git 1.45・vue-i18n 11.4.27 ほか Snyk/audit 対応 ([ef04037](https://github.com/annrie/Nuxtation/commit/ef04037))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v4.5.28
 
 [compare changes](https://github.com/annrie/Nuxtation/compare/v4.5.27...v4.5.28)

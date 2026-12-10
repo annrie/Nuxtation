@@ -80,11 +80,13 @@ overrides:
   # (GHSA-83rm-6c8r-g728、High)と、同じ呼び出しで渡した名前付きの値がエスケープされない
   # (GHSA-8rc2-428q-7ww3、Low)。修正版は 11.4.14。2026-10-31 追加。docus > @nuxtjs/i18n が
   # ^11.4.8 で牽引し、ブラウザにも配られる。6 パッケージは同じ版でそろえる(vue-i18n は下の v の位置)。
-  '@intlify/core': ^11.4.14
-  '@intlify/core-base': ^11.4.14
-  '@intlify/devtools-types': ^11.4.14
-  '@intlify/message-compiler': ^11.4.14
-  '@intlify/shared': ^11.4.14
+  # 2026-12-10: 11.4.19 で GHSA-9qc3-h48f-7h96(sanitizeTranslatedHtml の回避、High)、
+  # 11.4.22 で GHSA-786j-gfwp-vhm5(escapeParameter の取りこぼし)に対応。
+  '@intlify/core': ^11.4.22
+  '@intlify/core-base': ^11.4.22
+  '@intlify/devtools-types': ^11.4.22
+  '@intlify/message-compiler': ^11.4.22
+  '@intlify/shared': ^11.4.22
   '@nuxt/content': 3.17.0
   # セキュリティ: Snyk指摘のcritical対応 (handlebars: JS注入, shell-quote: エスケープ不備)
   # 以下は pnpm audit(npm advisory DB) 由来。いずれも同一メジャー内のパッチ
@@ -172,7 +174,9 @@ overrides:
   # isomorphic-git: getRemoteInfo が ref 名の __proto__ セグメントを検証せず
   # Prototype Pollution を起こす(SNYK-JS-ISOMORPHICGIT-19784422、修正版 1.42.0)。
   # @nuxt/content 3.15.2 が ^1.38.9 を宣言するので同一メジャー内で最新へ。
-  isomorphic-git: ^1.42.2
+  # 2026-12-10: 1.42.2 で止まっていたため、Snyk の Symlink Attack(High)ほか 12-06〜07 公開の
+  # 勧告 5 件(GHSA-24qm-mqvr-qg85 など)が残った。1.45.1 で全部直る。@nuxt/content 3.17.0 は ^1.44.16。
+  isomorphic-git: ^1.45.1
   # js-cookie: Cookie の取り扱い不備
   js-cookie@^3.0.0: ^3.0.6
   # js-yaml: マージキー連鎖による二次的CPU消費(@lhci/utils が 3系を牽引)
@@ -250,7 +254,10 @@ overrides:
   # 以前は最新が 1.4.0 で修正版が無く、上流待ちにしていた。listhen の dev 用証明書生成で使う。
   # 2026-11-12: 1.4.3 で 4 件(Ed25519 の小位数公開鍵 GHSA-6889-vf6x-f3g5、TLS クライアントの異常終了 GHSA-w4xr-hqv8-ch44 /
   # GHSA-j8rw-jp99-435v、forge.http の ReDoS GHSA-6cv4-p8m7-4r25)に対応したので ^1.4.3 へ上げた。
-  node-forge: ^1.4.3
+  # 2026-12-10: 1.4.4 で GHSA-w73w-hhm4-q25p(マルチプライム RSA 鍵を 2 素数として読む、Low)に対応。
+  node-forge: ^1.4.4
+  # terser: 2026-12-10 追加。5.51.3 で GHSA-6jpm-p5cq-9q44(入力ソースマップの sourcesContent が漏れる)に対応。
+  terser@^5.0.0: ^5.51.3
   # path-to-regexp: パターンのReDoS。0系と8系が同居する
   path-to-regexp@^0.1.0: ^0.1.13
   path-to-regexp@^8.0.0: ^8.4.0
@@ -347,7 +354,7 @@ overrides:
   # 突き合わせること（scripts/check-vite-peers.ts の冒頭に経緯あり）。
   vite@^7.0.0: ^8.3.8
   # vue-i18n: 上の @intlify/* と同じ(GHSA-83rm-6c8r-g728)。
-  vue-i18n: ^11.4.14
+  vue-i18n: ^11.4.22
   # ws: 自動 pong の無制限なメモリ消費(GHSA-37g9-w4hg-h9qr、High)。7.5.14 / 8.23.0 で修正。2026-12-06
   ws@7: ^7.5.14
   # ws CVE-2026-48779 (fragment枯渇によるOOM) 対応。7系は7.5.11でバックポート修正、

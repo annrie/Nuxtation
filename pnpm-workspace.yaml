@@ -42,6 +42,7 @@ minimumReleaseAgeExclude:
   - vue-tsc@3.3.14
   - '@vercel/nft@1.11.12'
   - nitropack@2.14.0
+  - hono@4.13.27
 # lockfile から消えた版を minimumReleaseAgeExclude / trustPolicyExclude から自動で外す(pnpm 11.22+)
 minimumReleaseAgeExcludePrune: true
 
@@ -166,8 +167,11 @@ overrides:
   # 2026-09-25: 4.13.9 で SNYK-JS-HONO-19964059 (CVE-2026-93981、XSS。修正版 4.13.7) に対応
   # 2026-10-24: 4.13.11 で GHSA-5r4p-p66f-jhc7 (serveStatic がパスを二重にデコードし、静的パスのミドルウェアを迂回できる) に対応
   # 2026-11-19: 4.13.16 で csrf() が text/ping を検査しない件、mount() のミドルウェア迂回、
-  # RegExpRouter のワイルドカード漏れ、validator('form') の検証省略、css ヘルパーの HTML 注入に対応。4.13.19 は最新
-  hono@^4.0.0: ^4.13.19
+  # RegExpRouter のワイルドカード漏れ、validator('form') の検証省略、css ヘルパーの HTML 注入に対応
+  # 2026-12-15: Snyk の Prototype Pollution(4.13.19、Snyk の表示は「修正版なし」)に対応して 4.13.27 へ。
+  # 4.13.22 で parseBody() が constructor.prototype のキーを飛ばすようになり、4.13.23 で TrieRouter が
+  # __proto__ をメソッドとして登録する件(GHSA-656w-x92q-369m)を修正。4.13.26・4.13.27 のルーター・validator の修正も含む
+  hono@^4.0.0: ^4.13.27
   # ip-address: パース不備
   # 2026-10-24: 10.7.4 で GHSA-rxp7-6hxx-x8q5 (Address6 のゾーン ID 照合が長さ制限より先に二次時間かかる) に対応
   ip-address@^10.0.0: ^10.7.4

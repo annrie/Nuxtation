@@ -32,11 +32,30 @@
 
 ## 手順
 
-- [ ] 外す前の生成物（`.vercel/output`）と検査の結果を控える
-- [ ] 1 段目: Docus を残したまま設定を書き写し、Docus の関数（`useDocusI18n`）を外す
-- [ ] 2 段目: `extends`、`docus`、`@nuxtjs/i18n`、Docus のためだけの設定と `overrides` を消す
-- [ ] 控えと比べる（HTML、ペイロード、CSS の規則、sitemap、robots、JavaScript）
-- [ ] 型、lint、単体テスト、E2E、`check:*`
-- [ ] 新旧をブラウザで操作して比べる（検索、メニュー、明るさの切り替え、コピー、404）
+- [x] 外す前の生成物（`.vercel/output`）と検査の結果を控える
+- [x] 1 段目: Docus を残したまま設定を書き写し、Docus の関数（`useDocusI18n`）を外す
+- [x] 2 段目: `extends`、`docus`、`@nuxtjs/i18n`、Docus のためだけの設定と `overrides`（13 個）を消す
+- [x] 控えと比べる（HTML、ペイロード、CSS の規則、sitemap、robots、JavaScript）
+- [x] 型、lint、単体テスト、E2E、`check:*`
+- [x] 新旧をブラウザで操作して比べる（検索、メニュー、明るさの切り替え、コピー、404）
 - [ ] `/code-review high`
 - [ ] PR（日英）、Codex のレビュー、Vercel の確認用 URL での確認
+
+## 結果
+
+| 項目 | 外す前 | 外した後 |
+| --- | --- | --- |
+| Vercel の関数 | 27MB（1,679 ファイル） | 6.0MB（434 ファイル） |
+| `_nuxt` の JavaScript | 1,939KB（255 個） | 1,393KB（112 個） |
+| 依存パッケージ（`pnpm audit` の数） | 2,146 | 2,053 |
+| HTML のページ | 20 | 20 |
+
+- HTML で変わったのは、トップの副題と設定の書き出しだけ（`/cat` の画像は毎回変わる）。記事 2 本では、Vue のコードの色が細かく分かれる所が変わった（文字は同じ）
+- `sitemap.xml` の URL は同じ 20 件。トップの優先度と更新頻度が、`nuxt.config.ts` に書いたとおりの 1.0・weekly になった（Docus の指定で 0.5・monthly に上書きされていた）
+- 関数を手元で動かし、31 個の URL を比べた。存在しないページは、外す前と同じ日本語の 404 ページを 404 で返す
+- 検索、配色の切り替え、ページの移動、モバイルのメニューは、外す前と同じに動く
+
+## 比べて見つけた、前からある不具合（この PR では直さない）
+
+- コードのコピーのボタンが、マウスで押せない。docustation では `copy: 'ring-0 z-1'` で直した
+- `/blog` の一覧の画像が、読み込みの少し後に 240px に伸び、題名が切れる。`BlogCardHorizontal.vue` の CSS が `scoped` でなく、後から読み込まれて他の `.card-image` にも当たるため

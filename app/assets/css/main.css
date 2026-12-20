@@ -1,12 +1,17 @@
 /*
- * Docus + Nuxt UI v4 統合スタイル
+ * サイト全体の CSS の入口（nuxt.config.ts の `css` の先頭で読み込む）
  *
- * このファイルは app/app.css から読み込まれ、最終的に Docus の css モジュール
- * (docus/modules/css.ts) が生成する .nuxt/docus.css の末尾に取り込まれる。
- *
- * `@import 'tailwindcss'` と `@import '@nuxt/ui'` はその docus.css が
- * 先頭で済ませているため、ここでは書かない（重複 import になる）。
+ * Tailwind CSS と Nuxt UI は、ここで 1 回だけ読み込む。順番も変えない。
  */
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+/*
+ * Tailwind がクラス名を探す場所。app/ の中は自動で見つかる。
+ * content/ は app/ の外にあるので、書かないと記事の中だけで使うクラスの CSS が作られない。
+ */
+@source '../../../content/**/*';
+@source '../../app.config.ts';
 
 /*
  * 日本語向けリセット（kiso.css）
@@ -40,6 +45,20 @@
 
 /* トランジション設定 */
 @import './transitions.css';
+
+/* 画面の横幅の上限。Nuxt UI の既定は 80rem */
+:root {
+  --ui-container: 90rem;
+}
+
+/* ダークモードのコードの色。記事のデータに入っている --shiki-dark-* に切り替える */
+html.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
 
 /*
  * kiso.css のフォーム要素ボーダー既定値を Tailwind の既定に戻す。

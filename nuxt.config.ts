@@ -16,16 +16,15 @@ const SHIKI_LANGS = ['typescript', 'javascript', 'vue', 'bash', 'json', 'yaml', 
 const isDev = process.env.NODE_ENV === 'development'
 
 export default defineNuxtConfig({
-  extends: ['docus'],
-
   modules: [
+    // @nuxt/ui は @nuxt/content より前に置く（Nuxt UI の公式の指定）
+    '@nuxt/ui',
     '@vueuse/nuxt',
-    // '@nuxt/ui',  // 削除: Docusのextendsで自動的に含まれるかテスト
     'nuxt-content-twoslash', // twoslash: @nuxt/content より前に配置必須
     '@nuxtjs/robots',
     '@nuxtjs/sitemap',
     '@nuxt/content',
-    // '@nuxtjs/mdc',  // 削除: Docusに含まれているため不要
+    // '@nuxtjs/mdc' は書かない。@nuxt/content と @nuxt/ui が読み込む
     '@nuxtjs/seo',
     '@nuxt/eslint',
     // '@nuxtjs/color-mode',
@@ -140,6 +139,7 @@ export default defineNuxtConfig({
   },
 
   css: [
+    '~/assets/css/main.css', // Tailwind CSS と Nuxt UI もこの中で読み込む
     // kiso.css はここでは読み込まない。ここから読むとレイヤー外になり
     // Tailwind の @layer utilities を打ち消すため、
     // app/assets/css/main.css で `layer(base)` 付きで import している。
@@ -589,25 +589,6 @@ export default defineNuxtConfig({
     },
   },
 
-  // docus 5.14 から入った nuxt-agent-discovery の既定を、このサイトに合わせて切る。
-  agentDiscovery: {
-    robots: {
-      // AI ボットごとの `Allow: /` グループを足さない。足すと下の robots.groups の
-      // Disallow(/_content/ や検索結果)が AI ボットにだけ効かなくなる。5.13 以前の挙動に戻す。
-      aiPolicy: false,
-    },
-    // skills/create-docs は docus テンプレート由来で、このサイトの訪問者向けではない。
-    skills: false,
-  },
-
-  // docus は Vercel の VERCEL_OIDC_TOKEN があるだけで AI チャット(/__docus__/assistant)を有効にする。
-  // このサイトでは使わないので、明示的に切る。
-  docus: {
-    assistant: {
-      enabled: false,
-    },
-  },
-
   eslint: {
     config: {
       stylistic: {
@@ -808,10 +789,6 @@ export default defineNuxtConfig({
 
   sitemap: {
     zeroRuntime: true, // サーバーバンドルサイズを削減
-    // docus 5.14 のレイヤーが excludeAppSources: true(content だけを材料にする)を設定するようになり、
-    // prerender したアプリ側のページ(blog/tags・jenre/tags など)が sitemap から消えた。既定の [] に戻す
-    // (false は不可: sitemap 8.6.1 は配列か true を前提にしており `false.includes` で落ちる)。
-    excludeAppSources: [],
     defaults: {
       priority: 0.5,
       changefreq: 'monthly', // デフォルトは月次更新

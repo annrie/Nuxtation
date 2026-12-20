@@ -5,8 +5,7 @@ const route = useRoute()
 const openDropdown = ref<string | null>(null)
 
 const navigationItems = computed(() => {
-  // app.config.ts は header.links を定義しているが、Docus 層の AppConfig 型には links が無いため、型だけ補う
-  const links = (appConfig.header as { links?: any[] } | undefined)?.links || []
+  const links = appConfig.header?.links || []
   return links.map((link: any) => ({
     label: link.label,
     to: link.to,

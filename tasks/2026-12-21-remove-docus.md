@@ -17,6 +17,7 @@
 | 設定 | 書かないとどうなるか |
 | --- | --- |
 | `nitro.prerender.autoSubfolderIndex: false` | `blog/foo.html` が `blog/foo/index.html` になる |
+| `nitro.compatibilityDate: { vercel: '2025-07-14' }` | Vercel の関数が経路ごとに分かれる（`__fallback` 1 つ → 13 個）。docustation は静的に書き出すので、関係がなかった |
 | `content.build.markdown.highlight.langs` | `diff`、`shell` などのコードに色が付かない |
 | `content.build.markdown.remarkPlugins['remark-mdc']` の `autoUnwrap` | 記事の中の部品の本文が、余分な `<p>` で囲まれる |
 | CSS の `@source`（`content/`、`app.config.ts`） | 記事の中だけで使うクラスの CSS が作られない |
@@ -38,7 +39,7 @@
 - [x] 控えと比べる（HTML、ペイロード、CSS の規則、sitemap、robots、JavaScript）
 - [x] 型、lint、単体テスト、E2E、`check:*`
 - [x] 新旧をブラウザで操作して比べる（検索、メニュー、明るさの切り替え、コピー、404）
-- [ ] `/code-review high`
+- [x] `/code-review high`
 - [ ] PR（日英）、Codex のレビュー、Vercel の確認用 URL での確認
 
 ## 結果
@@ -55,7 +56,10 @@
 - 関数を手元で動かし、31 個の URL を比べた。存在しないページは、外す前と同じ日本語の 404 ページを 404 で返す
 - 検索、配色の切り替え、ページの移動、モバイルのメニューは、外す前と同じに動く
 
-## 比べて見つけた、前からある不具合（この PR では直さない）
+- `/code-review high` で、Vercel の関数が経路ごとに分かれる違いが見つかり、`nitro.compatibilityDate` を書き足した。手元の比較は関数を直接呼んでいたので、この違いに気づけなかった。生成物の `config.json` と `functions/` も比べること
+- `robots.txt` からは、Docus が足していた重複の `User-agent: *` / `Allow: /` の 1 組が消えた。許可と禁止の内容は同じ
 
-- コードのコピーのボタンが、マウスで押せない。docustation では `copy: 'ring-0 z-1'` で直した
-- `/blog` の一覧の画像が、読み込みの少し後に 240px に伸び、題名が切れる。`BlogCardHorizontal.vue` の CSS が `scoped` でなく、後から読み込まれて他の `.card-image` にも当たるため
+## 比べて見つけた、前からある不具合（同じ PR で直した）
+
+- コードのコピーのボタンが、マウスで押せなかった。行番号のために位置を指定したコードの行（`.line`）が、ボタンの手前に重なっていた。ボタンに `z-1` を付けた
+- `/blog` の一覧の画像が、読み込みの少し後に 240px に伸び、題名が切れていた。`BlogCardHorizontal.vue` の CSS が `scoped` でなく、後から読み込まれて他の `.card-image` にも当たっていた。`scoped` にした

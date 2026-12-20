@@ -79,7 +79,8 @@ export default defineAppConfig({
           base: 'rounded-lg leading-[1.7] bg-prose-pre-bg text-prose-pre-text border-prose-rule [tab-size:2]',
           // コピーボタン（UButton variant="outline"）の ring を消す。
           // focus-visible:outline-3 は残るのでフォーカス表示は失われない。
-          copy: 'ring-0',
+          // z-1 は、行番号のために位置を指定したコードの行（.line）より手前に出すため。無いとマウスで押せない
+          copy: 'ring-0 z-1',
         },
       },
       codeCollapse: {

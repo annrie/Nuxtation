@@ -188,6 +188,8 @@ export default defineNuxtConfig({
   },
 
   content: {
+    // Node.js 内蔵の SQLite を使う
+    experimental: { sqliteConnector: 'native' },
     markdown: {
       remarkPlugins: {
         'remark-gfm': {},
@@ -221,8 +223,18 @@ export default defineNuxtConfig({
           depth: 5,
           searchDepth: 5,
         },
+        highlight: {
+          // 記事のコードで色を付ける言語。mdc.highlight.langs（SHIKI_LANGS）に無い diff、shell、mdc なども、ここで足している
+          langs: ['bash', 'diff', 'json', 'js', 'ts', 'html', 'css', 'vue', 'shell', 'mdc', 'md', 'yaml'],
+        },
         remarkPlugins: {
           'remark-gfm': {},
+          // 記事の中の部品で、中身を囲む余分な <p> を外す
+          'remark-mdc': {
+            options: {
+              autoUnwrap: true,
+            },
+          },
         },
         rehypePlugins: {
           'rehype-raw': {},
@@ -265,6 +277,8 @@ export default defineNuxtConfig({
       searchDepth: 5,
     },
     highlight: {
+      // コードの色付けに、wasm（Oniguruma）ではなく JavaScript の正規表現を使う
+      shikiEngine: 'javascript',
       theme: {
         default: 'github-light',
         dark: 'github-dark',
@@ -350,6 +364,8 @@ export default defineNuxtConfig({
   },
 
   experimental: {
+    // await のあとでも、Nuxt の composable を呼べるようにする
+    asyncContext: true,
     // 既定の import map（`#entry`）は Safari 15 が解決できず、起動に失敗する（iPadOS 15.8.8 の実機で確認）。
     // 代わりに、入口が変わるとチャンクのファイル名も連鎖して変わるが、起動できることを優先した。
     // Safari 16.4 より古い端末を見なくなったら、既定に戻してよい
@@ -420,6 +436,8 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       failOnError: false,
+      // blog/foo.html の形で書き出す。既定（true）だと blog/foo/index.html になり、公開中のファイルの形が変わる
+      autoSubfolderIndex: false,
       routes: [
         '/',
         '/blog',

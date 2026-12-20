@@ -408,6 +408,8 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'vercel', // Edge Functions ではなく Node.js ランタイムを使用
+    // Vercel の関数を 1 つ（__fallback）にまとめる。この日付を 2025-07-15 以降にすると、Nitro が経路ごとに関数を分けて出す
+    compatibilityDate: { vercel: '2025-07-14' },
     storage: {
       'cache:nuxt:payload': isDev
         ? { driver: 'memory' }

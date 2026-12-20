@@ -1,6 +1,6 @@
 <template>
   <header class="hero">
-    <p class="hero-label">Stories &amp; Speculation on Nuxt with Docus</p>
+    <p class="hero-label">Stories &amp; Speculation on Nuxt with Nuxt UI</p>
     <h1 class="hero-title">
       Nuxtation
     </h1>

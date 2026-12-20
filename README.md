@@ -15,24 +15,24 @@
   </a>
 </p>
 
-> Docus 5.3.1ベースのブログサイト - THX [Docus](https://docus.com/))
+> Nuxt Content と Nuxt UI で作ったブログサイト
 
 ![nuxtation](https://user-images.githubusercontent.com/5172584/219685899-f21d7608-2cd0-4fe1-872f-f25822ae2551.png)
 
-旧オリジナル"[Nuxtation](https://github.com/annrie/Nuxtation-nuxt2-)"から**Nuxt 4 + Docus 5.3.1**仕様に全面的に作り直したブログサイトです。
+旧オリジナル"[Nuxtation](https://github.com/annrie/Nuxtation-nuxt2-)"から**Nuxt 4**仕様に全面的に作り直したブログサイトです。
 
 ## 技術スタック
 
-- **Framework**: Nuxt 4.2.1
-- **SSG**: Docus 5.3.1
-- **Content**: @nuxt/content 3.3.1
+- **Framework**: Nuxt 4
+- **UI**: Nuxt UI 4
+- **Content**: Nuxt Content 3
 - **CSS**: Tailwind CSS v4
 - **Deployment**: Vercel
 - **Analytics**: Vercel Speed Insights
 
 ## 主な機能
 
-- ✨ Docus標準構成によるブログ機能
+- ✨ Nuxt Contentによるブログ機能
 - 🎨 Tailwind CSS v4完全対応
 - 📱 レスポンシブデザイン + ダークモード
 - 🐱 Cat API統合（Masonryレイアウト）

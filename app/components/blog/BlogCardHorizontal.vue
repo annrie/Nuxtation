@@ -89,7 +89,11 @@ const safeAlt = computed(() => props.item.title || '記事の画像')
   </article>
 </template>
 
-<style>
+<!-- scoped にしておく。scoped でないと .card-image（min-height: 240px）や .card-title などの汎用の名前がサイト全体に当たり、
+     この CSS が後から読み込まれたときに、/blog の一覧などのカードの画像が伸びて題名が切れる。
+     scoped でないあいだは :deep() が変換されず、ブラウザが無効なセレクターとして捨てていた。一度も当たっていなかった
+     ルール（.p-4 や class*='p-' の余白を消す指定、.tag-list / .tag-pill の調整）は、今の見た目を保つため外した -->
+<style scoped>
 @reference "tailwindcss";
 
 .card-wrapper {
@@ -98,18 +102,6 @@ const safeAlt = computed(() => props.item.title || '記事の画像')
 
 .card-horizontal {
   @apply w-full overflow-hidden transition-all duration-300 ease-in-out;
-}
-
-:deep(.card-horizontal .p-4) {
-  @apply !p-0;
-}
-
-:deep(.card-wrapper .p-4) {
-  @apply !p-0;
-}
-
-.card-horizontal :deep(div[class*='p-']) {
-  @apply !p-0;
 }
 
 .card-horizontal:hover {
@@ -148,19 +140,20 @@ const safeAlt = computed(() => props.item.title || '記事の画像')
   }
 }
 
-.card-image {
+/* .card-image は子の ArticleHeroImage が描く <img> に付くので、:deep() で当てる */
+:deep(.card-image) {
   @apply block w-full object-cover transition-transform duration-300 ease-in-out max-md:h-[200px];
   height: 100%;
   min-height: 240px;
 }
 
 @media (max-width: 768px) {
-  .card-image {
+  :deep(.card-image) {
     min-height: 200px;
   }
 }
 
-.card-horizontal:hover .card-image {
+.card-horizontal:hover :deep(.card-image) {
   @apply scale-105;
 }
 
@@ -182,14 +175,6 @@ const safeAlt = computed(() => props.item.title || '記事の画像')
 
 .card-description {
   @apply text-[0.85rem] leading-[1.3] m-0 overflow-hidden line-clamp-2 max-md:text-base max-md:leading-relaxed;
-}
-
-.card-content :deep(.tag-list) {
-  @apply mt-2 mb-0 gap-[0.35rem] justify-start max-md:justify-center;
-}
-
-.card-content :deep(.tag-pill) {
-  @apply px-[0.6rem] py-1 text-xs;
 }
 
 .button-wrapper {

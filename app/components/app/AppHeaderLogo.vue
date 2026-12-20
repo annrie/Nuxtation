@@ -1,9 +1,6 @@
 <script setup lang="ts">
 const appConfig = useAppConfig()
-// Docus の型（@nuxt/schema の AppConfig の header.logo）には width / height が無い。入れ子のプロパティは型の拡張で
-// 足せないので、app.config.ts で足した 2 つをここで型に加えて読む
-type HeaderLogo = NonNullable<typeof appConfig.header>['logo'] & { width?: number, height?: number }
-const logo = computed(() => appConfig.header?.logo as HeaderLogo | undefined)
+const logo = computed(() => appConfig.header?.logo)
 const hasLogo = computed(() => !!(logo.value?.light || logo.value?.dark))
 </script>
 

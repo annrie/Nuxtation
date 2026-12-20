@@ -16,16 +16,15 @@ const SHIKI_LANGS = ['typescript', 'javascript', 'vue', 'bash', 'json', 'yaml', 
 const isDev = process.env.NODE_ENV === 'development'
 
 export default defineNuxtConfig({
-  extends: ['docus'],
-
   modules: [
+    // @nuxt/ui は @nuxt/content より前に置く（Nuxt UI の公式の指定）
+    '@nuxt/ui',
     '@vueuse/nuxt',
-    // '@nuxt/ui',  // 削除: Docusのextendsで自動的に含まれるかテスト
     'nuxt-content-twoslash', // twoslash: @nuxt/content より前に配置必須
     '@nuxtjs/robots',
     '@nuxtjs/sitemap',
     '@nuxt/content',
-    // '@nuxtjs/mdc',  // 削除: Docusに含まれているため不要
+    // '@nuxtjs/mdc' は書かない。@nuxt/content と @nuxt/ui が読み込む
     '@nuxtjs/seo',
     '@nuxt/eslint',
     // '@nuxtjs/color-mode',
@@ -140,6 +139,7 @@ export default defineNuxtConfig({
   },
 
   css: [
+    '~/assets/css/main.css', // Tailwind CSS と Nuxt UI もこの中で読み込む
     // kiso.css はここでは読み込まない。ここから読むとレイヤー外になり
     // Tailwind の @layer utilities を打ち消すため、
     // app/assets/css/main.css で `layer(base)` 付きで import している。
@@ -188,6 +188,8 @@ export default defineNuxtConfig({
   },
 
   content: {
+    // Node.js 内蔵の SQLite を使う
+    experimental: { sqliteConnector: 'native' },
     markdown: {
       remarkPlugins: {
         'remark-gfm': {},
@@ -221,8 +223,18 @@ export default defineNuxtConfig({
           depth: 5,
           searchDepth: 5,
         },
+        highlight: {
+          // 記事のコードで色を付ける言語。mdc.highlight.langs（SHIKI_LANGS）に無い diff、shell、mdc なども、ここで足している
+          langs: ['bash', 'diff', 'json', 'js', 'ts', 'html', 'css', 'vue', 'shell', 'mdc', 'md', 'yaml'],
+        },
         remarkPlugins: {
           'remark-gfm': {},
+          // 記事の中の部品で、中身を囲む余分な <p> を外す
+          'remark-mdc': {
+            options: {
+              autoUnwrap: true,
+            },
+          },
         },
         rehypePlugins: {
           'rehype-raw': {},
@@ -265,6 +277,8 @@ export default defineNuxtConfig({
       searchDepth: 5,
     },
     highlight: {
+      // コードの色付けに、wasm（Oniguruma）ではなく JavaScript の正規表現を使う
+      shikiEngine: 'javascript',
       theme: {
         default: 'github-light',
         dark: 'github-dark',
@@ -350,6 +364,8 @@ export default defineNuxtConfig({
   },
 
   experimental: {
+    // await のあとでも、Nuxt の composable を呼べるようにする
+    asyncContext: true,
     // 既定の import map（`#entry`）は Safari 15 が解決できず、起動に失敗する（iPadOS 15.8.8 の実機で確認）。
     // 代わりに、入口が変わるとチャンクのファイル名も連鎖して変わるが、起動できることを優先した。
     // Safari 16.4 より古い端末を見なくなったら、既定に戻してよい
@@ -392,6 +408,8 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'vercel', // Edge Functions ではなく Node.js ランタイムを使用
+    // Vercel の関数を 1 つ（__fallback）にまとめる。この日付を 2025-07-15 以降にすると、Nitro が経路ごとに関数を分けて出す
+    compatibilityDate: { vercel: '2025-07-14' },
     storage: {
       'cache:nuxt:payload': isDev
         ? { driver: 'memory' }
@@ -420,6 +438,8 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       failOnError: false,
+      // blog/foo.html の形で書き出す。既定（true）だと blog/foo/index.html になり、公開中のファイルの形が変わる
+      autoSubfolderIndex: false,
       routes: [
         '/',
         '/blog',
@@ -568,25 +588,6 @@ export default defineNuxtConfig({
         // payloadPatternIndex !== -1 のときは globPatterns が必ずある(optional chaining の結果を型が追えないだけ)
         (globPatterns as string[])[payloadPatternIndex] = '**/_payload.js'
       }
-    },
-  },
-
-  // docus 5.14 から入った nuxt-agent-discovery の既定を、このサイトに合わせて切る。
-  agentDiscovery: {
-    robots: {
-      // AI ボットごとの `Allow: /` グループを足さない。足すと下の robots.groups の
-      // Disallow(/_content/ や検索結果)が AI ボットにだけ効かなくなる。5.13 以前の挙動に戻す。
-      aiPolicy: false,
-    },
-    // skills/create-docs は docus テンプレート由来で、このサイトの訪問者向けではない。
-    skills: false,
-  },
-
-  // docus は Vercel の VERCEL_OIDC_TOKEN があるだけで AI チャット(/__docus__/assistant)を有効にする。
-  // このサイトでは使わないので、明示的に切る。
-  docus: {
-    assistant: {
-      enabled: false,
     },
   },
 
@@ -790,10 +791,6 @@ export default defineNuxtConfig({
 
   sitemap: {
     zeroRuntime: true, // サーバーバンドルサイズを削減
-    // docus 5.14 のレイヤーが excludeAppSources: true(content だけを材料にする)を設定するようになり、
-    // prerender したアプリ側のページ(blog/tags・jenre/tags など)が sitemap から消えた。既定の [] に戻す
-    // (false は不可: sitemap 8.6.1 は配列か true を前提にしており `false.includes` で落ちる)。
-    excludeAppSources: [],
     defaults: {
       priority: 0.5,
       changefreq: 'monthly', // デフォルトは月次更新

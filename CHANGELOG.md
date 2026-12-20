@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v4.6.0
+
+[compare changes](https://github.com/annrie/Nuxtation/compare/v4.5.29...v4.6.0)
+
+### 🐛 バグ修正
+
+- **config:** 🐛 Vercel の関数を、これまでどおり 1 つにまとめる ([61d43e3](https://github.com/annrie/Nuxtation/commit/61d43e3))
+- **ui:** 🐛 コピーのボタンが押せない件と、一覧の画像が伸びる件を直す ([d05bede](https://github.com/annrie/Nuxtation/commit/d05bede))
+
+### ♻️ リファクタリング
+
+- **config:** ♻️ Docus から引き継いでいた設定を自分のコードに書く ([6060b46](https://github.com/annrie/Nuxtation/commit/6060b46))
+- 🔥 Docus を外し、Nuxt UI と Tailwind CSS を直接使う ([8ad4758](https://github.com/annrie/Nuxtation/commit/8ad4758))
+
+### 📦 ビルド
+
+- **deps:** ⬆️ hono を 4.13.27 へ(Snyk の Prototype Pollution 対応) ([01d1e2b](https://github.com/annrie/Nuxtation/commit/01d1e2b))
+
+### ❤️ Contributors
+
+- Annrie ([@annrie](https://github.com/annrie))
+
 ## v4.5.29
 
 [compare changes](https://github.com/annrie/Nuxtation/compare/v4.5.28...v4.5.29)

@@ -13,7 +13,8 @@
 - [x] `trailingSlashRedirect.ts` を消す。`removeTrailingSlash.ts` と同じ仕事をしていた
 - [x] `nuxt.config.ts`: `nitro.storage` を `undefined` の値を持たない形にする。効いていなかった `nitro.esbuild.plugins`（無いファイルを指していた）と、v2 の既定と同じ `nitro.experimental.wasm: false` を消す
 - 残すもの: `nitro.esbuild.options.target: 'esnext'`。消すと Nitro v2 の既定の `es2019` になる（/code-review の指摘。今のコードでは生成物は変わらなかったが、変更前と同じにしておく）
-- 入れないもの: `nitroLegacy: false`（v2 では何もしない。`server/plugins/` が自動 import の `defineNitroPlugin` を使っているので、v3 に上げるときに一緒に見る）。`nitro` と `lru-cache`（v3 本体）。`consola` と `pathe` を package.json に書くかは本人の判断待ち（`consola` は `log.ts` が読み込んでいる。`pathe` は v3 で sitemap モジュールが要るだけ）
+- 入れないもの: `nitroLegacy: false`（v2 では何もしない。`server/plugins/` が自動 import の `defineNitroPlugin` を使っているので、v3 に上げるときに一緒に見る）。`nitro` と `lru-cache`（v3 本体）。`pathe`（v3 で sitemap モジュールが要るだけ）
+- 依存に書いたもの: `consola`（`log.ts` が読み込んでいるのに書いていなかった。本人が 2026-12-21 に承認。すでに入っている 3.4.2 のままで、新しく入るパッケージは無い）
 
 ## 確かめたこと
 

@@ -1,3 +1,5 @@
+import { defineHandler, getRequestURL, setResponseStatus } from 'nuxt/server'
+
 // Vercel では静的ファイルは CDN が配信するため、serverless function に届く
 // 画像/アイコンのリクエストは「存在しないファイル」に限られる。ページとして描画せず、
 // ここで短い 404 を返す。
@@ -10,15 +12,12 @@
 // を壊さない（実在アセットや /_ipx/・/api/ 等の動的ハンドラは除外）。
 const ASSET_EXT = /\.(?:png|ico|jpe?g|gif|svg|webp|avif|bmp|webmanifest)$/i
 
-export default defineEventHandler((event) => {
+export default defineHandler((event) => {
   if (!process.env.VERCEL)
     return
 
-  // event.path はクエリ文字列を含むため、拡張子判定($ 終端)が
-  // /missing.png?v=1 のようなキャッシュバスト付き要求を素通りさせてしまう。
-  // pathname のみで判定する。
-  // split は必ず 1 つ以上の要素を返す(noUncheckedIndexedAccess の型だけ補う)
-  const path = event.path.split('?')[0] as string
+  // 拡張子は末尾で判定するため、/missing.png?v=1 のようなクエリを含まない pathname を見る
+  const path = getRequestURL(event).pathname
   if (
     path.startsWith('/_ipx/')
     || path.startsWith('/api/')
@@ -30,6 +29,7 @@ export default defineEventHandler((event) => {
 
   if (ASSET_EXT.test(path)) {
     setResponseStatus(event, 404)
+    event.res.headers.set('content-type', 'text/html')
     return 'Not Found'
   }
 })

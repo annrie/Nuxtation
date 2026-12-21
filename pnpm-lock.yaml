@@ -144,6 +144,9 @@ importers:
       buffer:
         specifier: ^6.0.3
         version: 6.0.3
+      consola:
+        specifier: ^3.4.2
+        version: 3.4.2
       kiso.css:
         specifier: ^1.2.4
         version: 1.2.4

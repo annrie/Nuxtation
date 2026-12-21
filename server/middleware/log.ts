@@ -1,5 +1,6 @@
 import { consola } from 'consola'
+import { defineHandler } from 'nuxt/server'
 
-export default defineEventHandler((event) => {
-  consola.debug(`New request: ${event.node.req.url}`)
+export default defineHandler((event) => {
+  consola.debug(`New request: ${event.req.url}`)
 })

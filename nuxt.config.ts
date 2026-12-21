@@ -410,11 +410,8 @@ export default defineNuxtConfig({
     preset: 'vercel', // Edge Functions ではなく Node.js ランタイムを使用
     // Vercel の関数を 1 つ（__fallback）にまとめる。この日付を 2025-07-15 以降にすると、Nitro が経路ごとに関数を分けて出す
     compatibilityDate: { vercel: '2025-07-14' },
-    storage: {
-      'cache:nuxt:payload': isDev
-        ? { driver: 'memory' }
-        : undefined,
-    },
+    // 値が undefined の項目があると、Nitro v3 の生成が止まる。開発のときだけ項目を作る
+    storage: isDev ? { 'cache:nuxt:payload': { driver: 'memory' } } : {},
     rollupConfig: {
       plugins: [
         Vue({
@@ -426,12 +423,11 @@ export default defineNuxtConfig({
         vueJsx() as any,
       ],
     },
+    // 書かないと、Nitro v2 はサーバーのコードを es2019 向けに書き換える
     esbuild: {
       options: {
         target: 'esnext',
       },
-      // @ts-expect-error `nitro.esbuild` の型に `plugins` は無い。ビルド出力を変えないため、値は触らずに残している。
-      plugins: ['@/plugins/nitro.error.ts'],
     },
     // compressPublicAssets: ホスティング先がオンザフライ圧縮するため無効化
     // compressPublicAssets: true,
@@ -446,9 +442,6 @@ export default defineNuxtConfig({
         '/cat',
         '/sitemap.xml',
       ],
-    },
-    experimental: {
-      wasm: false, // unwasm 警告を回避
     },
     devProxy: {
       host: 'localhost',

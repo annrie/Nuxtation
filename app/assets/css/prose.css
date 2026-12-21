@@ -79,16 +79,20 @@
 }
 
 /* 4. 外部リンクのアイコン */
+/*
+ * リンクは inline のままにする。inline-flex にすると、リンク全体が 1 つの箱になり、
+ * 行に入りきらないとき中の行内コードが縮められて途中で折れる（`llms.txt` が 2 行になった）
+ */
 .prose a[target='_blank'] {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
   font-weight: 600;
 }
 
 .prose a[target='_blank']::after {
   content: '';
+  display: inline-block;
+  margin-inline-start: 0.25em;
+  vertical-align: -0.1em;
   width: 0.95em;
   height: 0.95em;
   background-color: var(--color-prose-external);

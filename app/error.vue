@@ -6,12 +6,17 @@ const props = defineProps<{ error: NuxtError }>()
 
 const is404 = computed(() => props.error?.statusCode === 404)
 
+// 5xx(状態コードが無いときも含む)。Nuxt 4.6.4 から、createError で作っていないエラーの
+// message は本番で「Server Error」に置き換わるので、5xx では message を出さずに日本語の文を出す
+const isServerError = computed(() => (props.error?.statusCode ?? 500) >= 500)
+
 const heading = computed(() => (is404.value ? 'ページが見つかりません' : 'エラーが発生しました'))
-const description = computed(() =>
-  is404.value
-    ? 'お探しのページは存在しないか、移動または削除された可能性があります。'
-    : props.error?.message || '予期しないエラーが発生しました。しばらくしてから再度お試しください。',
-)
+const description = computed(() => {
+  if (is404.value)
+    return 'お探しのページは存在しないか、移動または削除された可能性があります。'
+  const fallback = '予期しないエラーが発生しました。しばらくしてから再度お試しください。'
+  return isServerError.value ? fallback : props.error?.message || fallback
+})
 
 useHead({
   title: computed(() => (is404.value ? '404 - ページが見つかりません' : 'エラー')),

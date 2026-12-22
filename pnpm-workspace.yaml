@@ -58,6 +58,10 @@ trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
 trustPolicyExclude:
   - chokidar
+  # chromium-bidi@157.0.8090-0: @lhci/cli → lighthouse → puppeteer-core が版を固定して依存する。17.0.2 までは来歴の証明つき、
+  # 157.0.8080-0 からは無い。公開者は Google の chrome-devtools-npm で、もとからの maintainer。ソースを Chromium 本体に移し、
+  # 公開の経路を替えたため(上流の README)。rhea で 2026-11-03 に確かめた版と同じハッシュ。版まで絞って除外する
+  - chromium-bidi@157.0.8090-0
   - rollup
   - semver
   - tinyexec
@@ -68,8 +72,6 @@ overrides:
   # セキュリティ: Snyk指摘のcritical対応 (handlebars: JS注入, shell-quote: エスケープ不備)
   # 以下は pnpm audit(npm advisory DB) 由来。いずれも同一メジャー内のパッチ
   # 更新で解決するため、メジャーを跨がないようレンジを区切って指定する。
-  # basic-ftp: 複数のプロトコル処理不備
-  basic-ftp@^5.0.0: ^5.3.1
   # body-parser: URLエンコードのパラメータ数制限の不備
   # 2026-10-24: GHSA-27r3-jxmh-p828 (本文の後ろに余分なバイトがあると DoS) で 1.20.9 / 2.4.0 へ
   body-parser@^1.0.0: ^1.20.9
@@ -98,6 +100,12 @@ overrides:
   compression@^1.0.0: ^1.8.2
   # cross-spawn: 7.0.6 に Windows のコマンド注入(GHSA-ghv9-86vm-4v8m 重大・GHSA-w3gc-668g-rf8f 高)。7.1.1 で両方直り、7.1.2 はその不具合修正。2026-12-02 の Snyk
   cross-spawn@^7.0.0: ^7.1.2
+  # css-what: 深い入れ子のセレクターでのスタック枯渇 2 件(GHSA-2xp8-p559-r942 / GHSA-9j36-46c5-8qff)と、区切り文字を
+  # そのまま出力するセレクターの注入(GHSA-4x64-245j-54h4)。修正は 8.1.0 だけ。8 系の破壊的変更は ESM 専用になったことで、
+  # Node 22 なら CJS からも読める。引くのは svgo・css-select 6(cssnano)と cheerio(open-graph-scraper)。
+  # build の CSS が更新前と同じになることを確かめた。2026-12-22
+  css-what@^6.0.0: ^8.1.0
+  css-what@^7.0.0: ^8.1.0
   # esbuild: 開発サーバへの任意リクエスト送信(<=0.24.2)と Windows での
   # 任意ファイル読み取り(0.27.3〜0.28.0)。いずれも開発サーバ限定で本番成果物に
   # 影響はないが、複数系統がツリーに居るため 0.28.1 に統一する。
@@ -119,7 +127,12 @@ overrides:
   # fast-xml-parser: 終端のない stop-node タグの走査で二次時間かかる (Low、修正版 5.12.0)。
   # 2026-11-19 追加。5.12.1 は最新。
   fast-xml-parser@^5.0.0: ^5.12.1
+  # glob: AbortSignal による中断の回避(GHSA-3g3m-2fjr-6pw4、修正 13.0.7)と ignore の展開上限の漏れ
+  # (GHSA-qxr8-q827-836c、修正 14.0.6)。13 系を求めるのは js-beautify だけで、使うのはその CLI のみ。2026-12-22
+  glob@^13.0.0: ^14.0.6
   handlebars: ^4.7.9
+  # hast-util-raw: 9.2 系から parse5 8 を求める。下の parse5 とそろえるために下限を上げる。2026-12-22
+  hast-util-raw@^9.0.0: ^9.2.2
   # postcss<8.5.16 の Directory Traversal 対応。cssnano 系と @tailwindcss/postcss が
   # 8.5.15 を牽引するため 8.5.23 を強制する。
   # ip-address: パース不備
@@ -184,6 +197,9 @@ overrides:
   '@tiptap/starter-kit@^3.0.0': ^3.31.3
   '@tiptap/suggestion@^3.0.0': ^3.31.3
   '@tiptap/vue-3@^3.0.0': ^3.31.3
+  # katex: 既存の Prototype Pollution で trust の制限を回避できる(GHSA-238p-pmpm-9mq7、Low、修正 0.18.2)。
+  # @eslint/markdown と markdownlint → micromark-extension-math 経由の lint 用。数式の描画には使っていない。2026-12-22
+  katex@^0.16.0: ^0.18.2
   # launch-editor: Windows の UNC パス経由の NTLMv2 ハッシュ漏洩(@nuxt/devtools 経由)
   # 2026-10-24: 2.14.2 で GHSA-587h-7wmj-h5pm (Windows で存在確認を回避、High)・GHSA-r825-w8mm-5pxw
   # (エディタの CLI フラグの誤解釈によるコマンド実行)・GHSA-698v-4r3x-3vcv (% のエスケープ漏れ) に対応。
@@ -198,6 +214,11 @@ overrides:
   # GHSA-vfgh-jcmw-g37q (html 有効時のインライン HTML の二次時間 DoS) に対応。
   # Snyk の通知は「No remediation available yet」だったが、修正版は 10-20 に出ていた。
   markdown-it@^14.0.0: ^14.3.3
+  # minimatch: DoS(GHSA-g3hv-75wg-m249、修正 11.0.1)、escape() の誤り(GHSA-c859-jr93-m5j4、11.0.8)、
+  # キャッシュの重み付け回避(GHSA-3924-r96c-gp9w、11.0.10)。10 系には修正版が無い。
+  # 11 は makeRe() と set の中の RegExp を無くしたので、glob 13 とは組めない。上の glob とセットで上げる。2026-12-22
+  minimatch@^10.0.0: ^11.0.10
+  minimatch@^11.0.0: ^11.0.10
   # nanoid: 非整数の size を渡したときの無限ループ。postcss が牽引する。
   # postcss@8.5.23 は `^3.3.16` を宣言しているので 3系に留める(4系以降を
   # 強制すれば契約違反になるうえ、CJS の入口が無い — main を持つのは 3系だけ)。
@@ -212,6 +233,9 @@ overrides:
   node-forge: ^1.4.4
   # terser: 2026-12-10 追加。5.51.3 で GHSA-6jpm-p5cq-9q44(入力ソースマップの sourcesContent が漏れる)に対応。
   terser@^5.0.0: ^5.51.3
+  # parse5: サロゲートペアの扱いの誤りによる DoS(GHSA-wp8c-jm64-5g84、High、修正 8.1.1)。
+  # 7 系を求めるのは cheerio 1.2.0(open-graph-scraper)だけ。8 系の破壊的変更は ESM 専用になったこと。2026-12-22
+  parse5@^7.0.0: ^8.1.1
   # path-to-regexp: パターンのReDoS
   path-to-regexp@^0.1.0: ^0.1.13
   postcss: ^8.5.33
@@ -231,6 +255,8 @@ overrides:
   # 2026-11-04: Snyk の Improper Encoding or Escaping of Output (Medium、6.16.1)。
   # Snyk の公開ページでは 6.16.2 以降の指摘が 0 件。最新の 6.17.1 へ上げる。
   qs@^6.0.0: ^6.17.1
+  # semver: 範囲指定の解析の ReDoS(GHSA-rfgr-cjwv-66j6)。6 系の修正版は 6.3.2。@babel/core 7 経由のビルド時のみ。2026-12-22
+  semver@^6.0.0: ^6.3.2
   # セキュリティ: sharp<0.35.0 の libvips 由来 Heap/Integer Overflow
   # (CVE-2026-33327/33328/35590/35591, GHSA-F88M-G3JW-G9CJ) 対応。
   # @nuxt/image が 0.34.5 を牽引するため 0.35.0+ (libvips 8.18.3) を強制。
@@ -256,10 +282,10 @@ overrides:
   #   GHSA-4vpr-x523-8j87 (<foreignObject> 内の HTML イベントハンドラ未除去)
   # に対応。4.1.0 は sax 1.6.1 固定で XML 検証が厳格化されるため generate で検証済み。
   svgo@^4.0.0: ^4.1.0
-  # tar: 展開時のDoS/パス解釈差異(CRITICAL 含む)
-  # 2026-12-06: 7.5.24 へ。12-02 以降の tar の指摘(GHSA-rgjp-p5j7-w36x ほか)は 8.0.0 でしか直らないが、
-  #   node-gyp 13.1.0 も ^7.5.7 を求めるので 8 は押し付けない(上流待ち)
-  tar@^7.0.0: ^7.5.24
+  # tar: 展開先の外へのリンク作成や DoS など 22 件(GHSA-gvrf-jx37-rjv5・GHSA-7c32-79xj-j3jp ほか)。8.0.2 で全件に対応。
+  # 7 系を求めるのは @vercel/nft → @mapbox/node-pre-gyp 2.0.3(^7.4.0)だけで、tar を使うのはその install / package コマンドのみ。
+  # nft はどちらも呼ばない。node-gyp は 13.2.0 が ^8.0.2 を求めるので直接依存を上げた。node-pre-gyp が 8 を求めたら外す。2026-12-22
+  tar@^7.0.0: ^8.0.2
   # tinypool: worker のオプション経由の Prototype Pollution → RCE (GHSA-5gmw-xhrv-c9v3 / GHSA-85c8-ppgw-ccpr、
   # Critical、修正版 2.1.2)。2026-10-24 追加。eslint-plugin-format → oxfmt 経由の dev のみ。
   tinypool@^2.0.0: ^2.1.2
@@ -324,16 +350,10 @@ overrides:
   #   ビルド時のグロブ展開で、パターンは開発者が書いたものだけ。2026-10-20 追記)
   #   zod 4.x (SNYK-JS-ZOD-20510278 / CVE-2023-54404、$ZodArray が要素ごとの issue を上限なく溜める。
   #   全バージョンが対象で修正版なし。上流 PR colinhacks/zod#6475 は未マージで閉鎖。2026-10-08 追記)
-  #   extract-zip 2.0.1 (GHSA-7pqw-9j4j-h8q3 / GHSA-jmr9-qjv8-65gv、@lhci/cli 経由の dev only)
   # 修正がメジャー更新でしか提供されず、牽引元の宣言レンジを破る:
   #   ioredis 5.x (SNYK-JS-IOREDIS-19963957、修正は 6.x。unstorage 等が ^5 を宣言)
   #   @apidevtools/json-schema-ref-parser 14.x (SNYK-JS-APIDEVTOOLSJSONSCHEMAREFPARSER-17937352、
   #   修正は 15.3.6。json-schema-to-typescript-lite 15.0.0 が ^14 を宣言)
-  # 2026-10-31 追記(pnpm audit。修正がメジャー更新でしか提供されず、牽引元の宣言レンジを破る):
-  #   glob 10.x〜13.x (AbortSignal による中断の回避、修正は 14.0.2) と minimatch 3.x〜10.x
-  #   (DoS、修正は 11.0.1)。多数のビルドツールが旧メジャーを宣言している
-  #   basic-ftp 5.3.1 (修正は 6.2.1。@lhci/cli > proxy-agent > get-uri 経由の dev only)
-  #   katex 0.16.47 (Low、修正は 0.18.2。@antfu/eslint-config > @eslint/markdown 経由の dev only)
   # 2026-09-26 解消: nuxt-og-image 6.6.0 (GHSA-q8hw-4fvp-9rwv、SSRF) は docus 5.13.0 への更新で 6.7.8 になった
 packageExtensions:
   '@nuxt/content':

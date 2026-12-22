@@ -197,7 +197,7 @@ useSchemaOrg([
             class="tag"
             :class="{ 'tag--active': activeTag === tag }"
           >
-            #{{ tag }}
+            {{ tag }}
           </NuxtLink>
         </div>
       </section>
@@ -241,7 +241,7 @@ useSchemaOrg([
             class="tag"
             :class="{ 'tag--active': activeTag === tag }"
           >
-            #{{ tag }}
+            {{ tag }}
           </NuxtLink>
         </li>
       </ul>

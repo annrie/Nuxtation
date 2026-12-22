@@ -280,7 +280,7 @@ useArticleSeo({
             <ul v-if="article.tags && article.tags.length" class="article-tags">
               <li v-for="tag in article.tags" :key="tag" class="tag-item">
                 <NuxtLink :to="`/blog/tags/${tag}`" class="tag-link">
-                  #{{ replaceHyphen(tag) }}
+                  {{ replaceHyphen(tag) }}
                 </NuxtLink>
               </li>
             </ul>

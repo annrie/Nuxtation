@@ -153,7 +153,7 @@ useSchemaOrg([
             :aria-label="`${tag} タグの記事を表示`"
             :aria-current="slug === tag ? 'page' : undefined"
           >
-            #{{ tag }}
+            {{ tag }}
           </NuxtLink>
         </div>
         <div class="back-button-wrapper">

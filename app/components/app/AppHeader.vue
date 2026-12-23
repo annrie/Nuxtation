@@ -67,13 +67,16 @@ function openSearchModal() {
 <template>
   <UHeader
     :ui="{
-      root: 'bg-gray-900 dark:bg-gray-900 border-gray-800 dark:border-gray-800',
-      container: 'bg-gray-900 dark:bg-gray-900',
+      // ヘッダーとスマホのメニューは、ライトモードでもいつも暗い。dark を付けて、中のトークンをダークの値に固定する。
+      // メニュー（content）と背景の幕（overlay）は body の直下に出るので、それぞれに付ける。
+      // 文字色は親から計算済みの値を受け継ぎ、dark を付けただけでは変わらないので、text-default も書く
+      root: 'dark text-default bg-gray-900 border-gray-800',
+      container: 'bg-gray-900',
       center: 'hidden lg:flex flex-1 justify-center items-center',
       right: 'flex items-center justify-end gap-3',
-      content: 'bg-gray-900',
+      content: 'dark text-default bg-gray-900',
       body: 'bg-transparent',
-      overlay: 'bg-gray-900/80 backdrop-blur'
+      overlay: 'dark bg-gray-900/80 backdrop-blur'
     }"
     class="custom-header"
   >

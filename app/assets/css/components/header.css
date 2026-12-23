@@ -157,14 +157,6 @@ header.custom-header > div {
 
 /* モバイルヘッダーメニュー */
 @media (max-width: 1024px) {
-  /* モバイルメニューのパネルを常にダークモードに */
-  body > div[role='dialog'],
-  body > div[role='dialog'] > div,
-  body > div[role='dialog'] [role='document'],
-  body > div[role='dialog'] nav {
-    background-color: #111827;
-  }
-
   /* クローズボタンを白く濃く表示 */
   div[role='dialog'] button[aria-label='Close'],
   div[role='dialog'] button[aria-label='Close menu'],

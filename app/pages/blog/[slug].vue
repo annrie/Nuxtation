@@ -694,7 +694,7 @@ useArticleSeo({
 }
 
 .article-title {
-  @apply font-bold leading-tight;
+  @apply font-bold leading-[1.4];
   font-size: clamp(2rem, 4vw, 3rem);
   color: #0f172a;
   margin: 2rem 2rem 1rem;

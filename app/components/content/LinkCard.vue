@@ -138,7 +138,7 @@ const limitedDescription = computed(() => {
   font-weight: 600;
   color: #0f172a;
   margin: 0 !important;
-  line-height: 1.3 !important;
+  line-height: 1.4 !important;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;

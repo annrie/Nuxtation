@@ -5,8 +5,8 @@ import Vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import { defineNuxtConfig } from 'nuxt/config'
 import { imagetools } from 'vite-imagetools'
-import { pwa } from './app/config/pwa'
-import { SiteDescription, SiteUrl } from './app/logic/constants'
+import { pwa } from './app/config/pwa.ts'
+import { SiteDescription, SiteUrl } from './app/logic/constants.ts'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
@@ -374,11 +374,6 @@ export default defineNuxtConfig({
     payloadExtraction: isDev ? false : 'client',
     sharedPrerenderData: false,
     scanPageMeta: 'after-resolve',
-    // 記事の本文のコード例に `</script>` がそのまま入っているので、JSON のペイロード（<script type="application/json">）は
-    // ブラウザがそこで閉じてしまう。残りがページの末尾に文字として出て、ペイロードを読めず hydration も食い違っていた
-    // （2026-10-29 に本番で確認。docustation は同じ理由で false にしている）。JS の形（window.__NUXT__）なら起きない。
-    // ローカルの nuxi generate の出力でも同じで、__NUXT_DATA__ の中に生の `<` が 12 個あり、`<` へのエスケープは 0 個だった
-    renderJsonPayloads: false,
     viewTransition: false,
     componentIslands: true,
     treeshakeClientOnly: true,
@@ -486,7 +481,7 @@ export default defineNuxtConfig({
       },
     },
     define: {
-      'import.meta.env.VITE_APP_ENV': JSON.stringify(import.meta.env.VITE_APP_ENV),
+      'import.meta.env.VITE_APP_ENV': JSON.stringify(process.env.VITE_APP_ENV),
     },
     ssr: {
       noExternal: ['@nuxt/content', '@nuxtjs/mdc'],
@@ -570,19 +565,6 @@ export default defineNuxtConfig({
   },
 
   telemetry: false,
-
-  hooks: {
-    // options の型は @vite-pwa/nuxt の ModuleHooks から決まる(vite-plugin-pwa は直接の依存ではなく import できない)
-    'pwa:beforeBuildServiceWorker': function (options) {
-      const globPatterns = options.generateSW.globPatterns
-      const payloadPatternIndex = globPatterns?.indexOf('**/_payload.json') ?? -1
-
-      if (payloadPatternIndex !== -1) {
-        // payloadPatternIndex !== -1 のときは globPatterns が必ずある(optional chaining の結果を型が追えないだけ)
-        (globPatterns as string[])[payloadPatternIndex] = '**/_payload.js'
-      }
-    },
-  },
 
   eslint: {
     config: {
@@ -766,6 +748,8 @@ export default defineNuxtConfig({
   // nuxt-seo-utils（@nuxtjs/seo）のビルド時の縮小を止める。既定の { build: true } は、プリレンダーした HTML の
   // インラインの <style> を本文の分まで縮めるため、記事本文の shiki の <style> が HTML とペイロードで食い違い、
   // ハイドレーションの不一致（Hydration text mismatch in HTMLStyleElement）になる。実行時の縮小は既定で無効。
+  // JSON のペイロードも守っている。8.4.2 の縮小は JSON を読み直して書き出すので、`\u003C` が生の `<` に戻り、
+  // コード例に `</script>` のある記事でペイロードが途中で切れる（2026-12-23 に既定へ戻して 5 ページで再現）。
   seo: {
     minify: false,
   },

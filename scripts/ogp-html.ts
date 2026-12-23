@@ -9,7 +9,7 @@
  * 題は <title>、説明は meta の description で補う。
  */
 
-import type { OgpEntry } from './ogp-link-cards'
+import type { OgpEntry } from './ogp-link-cards.ts'
 import { Buffer } from 'node:buffer'
 import { JSDOM } from 'jsdom'
 

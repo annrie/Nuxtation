@@ -19,12 +19,12 @@
  *   この JSON を読むだけでネットワークに出ない。
  */
 
-import type { OgpEntry } from './ogp-link-cards'
+import type { OgpEntry } from './ogp-link-cards.ts'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import process from 'node:process'
-import { fetchOgp } from './ogp-html'
-import { CACHE_PATH, collectReferencedUrls, isReservedHost } from './ogp-link-cards'
+import { fetchOgp } from './ogp-html.ts'
+import { CACHE_PATH, collectReferencedUrls, isReservedHost } from './ogp-link-cards.ts'
 
 const REQUEST_TIMEOUT_MS = 20_000
 

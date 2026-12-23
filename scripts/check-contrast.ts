@@ -21,7 +21,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
-import { contrastRatio, meetsAA, parseHexColor } from '../utils/wcag-contrast'
+import { contrastRatio, meetsAA, parseHexColor } from '../utils/wcag-contrast.ts'
 
 const out = (s = '') => process.stdout.write(`${s}\n`)
 

@@ -37,7 +37,6 @@ minimumReleaseAgeExclude:
   - '@csstools/postcss-ic-unit@5.0.6'
   - '@csstools/postcss-progressive-custom-properties@5.1.5'
   - '@vue/language-core@3.3.14'
-  - open-graph-scraper@6.13.0
   - postcss-double-position-gradients@7.0.6
   - vue-tsc@3.3.14
   - '@vercel/nft@1.11.12'
@@ -100,15 +99,16 @@ overrides:
   compression@^1.0.0: ^1.8.2
   # cross-spawn: 7.0.6 に Windows のコマンド注入(GHSA-ghv9-86vm-4v8m 重大・GHSA-w3gc-668g-rf8f 高)。7.1.1 で両方直り、7.1.2 はその不具合修正。2026-12-02 の Snyk
   cross-spawn@^7.0.0: ^7.1.2
+  # css-select: 6 系が引く domutils 3 に深い入れ子の DoS など 6 件(GHSA-42h4-gpjh-8xhf・GHSA-67qx-9g9r-35qr ほか)があり、
+  # 修正は domutils 4.1.0 だけ。domutils 4 を使う css-select 7 へ上げる。引くのは svgo(cssnano)だけ。もう 1 つの経路だった
+  # open-graph-scraper(cheerio)は外した。build の CSS が更新前と同じになることを確かめた。2026-12-23
+  css-select@^6.0.0: ^7.0.0
   # css-what: 深い入れ子のセレクターでのスタック枯渇 2 件(GHSA-2xp8-p559-r942 / GHSA-9j36-46c5-8qff)と、区切り文字を
   # そのまま出力するセレクターの注入(GHSA-4x64-245j-54h4)。修正は 8.1.0 だけ。8 系の破壊的変更は ESM 専用になったことで、
-  # Node 22 なら CJS からも読める。引くのは svgo・css-select 6(cssnano)と cheerio(open-graph-scraper)。
+  # Node 22 なら CJS からも読める。引くのは svgo(cssnano)。
   # build の CSS が更新前と同じになることを確かめた。2026-12-22
   css-what@^6.0.0: ^8.1.0
   css-what@^7.0.0: ^8.1.0
-  # domutils 3 系の 6 件(GHSA-42h4-gpjh-8xhf・GHSA-67qx-9g9r-35qr ほか)は上流待ち。修正は 4.1.0 だけで、
-  # 4 系は isTag を無くしたため cheerio-select 2.1.0 が実行時に落ちる。引くのは scripts/refresh-ogp.ts の open-graph-scraper と
-  # svgo で、公開するサイトには入らない。cheerio が domutils 4 に対応したら上げる。2026-12-23
   # esbuild: 開発サーバへの任意リクエスト送信(<=0.24.2)と Windows での
   # 任意ファイル読み取り(0.27.3〜0.28.0)。いずれも開発サーバ限定で本番成果物に
   # 影響はないが、複数系統がツリーに居るため 0.28.1 に統一する。

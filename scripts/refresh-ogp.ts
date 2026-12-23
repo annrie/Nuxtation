@@ -23,13 +23,10 @@ import type { OgpEntry } from './ogp-link-cards'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import process from 'node:process'
-import ogs from 'open-graph-scraper'
+import { fetchOgp } from './ogp-html'
 import { CACHE_PATH, collectReferencedUrls, isReservedHost } from './ogp-link-cards'
 
-// open-graph-scraper の timeout はミリ秒ではなく秒指定（README/型定義参照）。
-// ミリ秒だと誤解して 20000 に「戻す」と実質 20000 秒（約5.5時間）になり、
-// 応答しないホスト1件で pnpm ogp:refresh がハングする。単位を戻さないこと。
-const REQUEST_TIMEOUT_SECONDS = 20
+const REQUEST_TIMEOUT_MS = 20_000
 
 async function readCache(): Promise<Record<string, OgpEntry>> {
   try {
@@ -80,29 +77,12 @@ async function main(): Promise<void> {
 
   for (const url of targets) {
     try {
-      const { result, error } = await ogs({ url, timeout: REQUEST_TIMEOUT_SECONDS })
-
-      if (error || !result?.success) {
-        failed.push(url)
-        // 取得失敗時は、旧キャッシュがあれば引き継ぐ
-        if (url in existing) {
-          // `url in existing` で存在を確認済み(noUncheckedIndexedAccess の型だけ補う)
-          next[url] = existing[url] as OgpEntry
-          retained.add(url)
-        }
-        continue
-      }
-
+      next[url] = await fetchOgp(url, REQUEST_TIMEOUT_MS)
       succeeded.push(url)
-      next[url] = {
-        ogTitle: result.ogTitle ?? '',
-        ogDescription: result.ogDescription ?? '',
-        ogImage: result.ogImage?.[0]?.url ?? '',
-        ogUrl: result.ogUrl ?? url,
-      }
     }
-    catch {
+    catch (error) {
       failed.push(url)
+      console.warn(`[ogp] ${url}: ${error instanceof Error ? error.message : String(error)}`)
       // 取得失敗時は、旧キャッシュがあれば引き継ぐ
       if (url in existing) {
         // `url in existing` で存在を確認済み(noUncheckedIndexedAccess の型だけ補う)

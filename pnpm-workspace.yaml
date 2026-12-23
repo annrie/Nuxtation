@@ -106,6 +106,9 @@ overrides:
   # build の CSS が更新前と同じになることを確かめた。2026-12-22
   css-what@^6.0.0: ^8.1.0
   css-what@^7.0.0: ^8.1.0
+  # domutils 3 系の 6 件(GHSA-42h4-gpjh-8xhf・GHSA-67qx-9g9r-35qr ほか)は上流待ち。修正は 4.1.0 だけで、
+  # 4 系は isTag を無くしたため cheerio-select 2.1.0 が実行時に落ちる。引くのは scripts/refresh-ogp.ts の open-graph-scraper と
+  # svgo で、公開するサイトには入らない。cheerio が domutils 4 に対応したら上げる。2026-12-23
   # esbuild: 開発サーバへの任意リクエスト送信(<=0.24.2)と Windows での
   # 任意ファイル読み取り(0.27.3〜0.28.0)。いずれも開発サーバ限定で本番成果物に
   # 影響はないが、複数系統がツリーに居るため 0.28.1 に統一する。
@@ -241,7 +244,8 @@ overrides:
   postcss: ^8.5.33
   # postcss-selector-parser: SNYK の Inefficient Algorithmic Complexity (7.1.5 以前)。
   # 2026-10-08: 7.1.6 で解消。postcss 系プラグインが牽引する推移的依存。
-  postcss-selector-parser: ^7.1.6
+  # 2026-12-23: 7.1.8 で GHSA-67xj-gfww-g738(細工されたセレクターで解析が二乗時間になる)に対応。
+  postcss-selector-parser: ^7.1.8
   # proxy-addr: IPv4-mapped IPv6 のサブネット判定不備で trust proxy を欺き
   # req.ip を偽装できる User Impersonation(SNYK-JS-PROXYADDR-19812342、修正版 2.0.8)。
   # express 4 (@lhci/cli 経由 dev) と express 5 (@modelcontextprotocol/sdk 経由 本番) の両方が牽引。

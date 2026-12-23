@@ -4,7 +4,7 @@
 
 import { Buffer } from 'node:buffer'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { fetchOgp, readOgp } from '../scripts/ogp-html'
+import { fetchOgp, readOgp } from '../scripts/ogp-html.ts'
 
 const URL_ = 'https://example.com/post'
 const read = (html: string, type = 'text/html; charset=utf-8') => readOgp(Buffer.from(html), type, URL_)

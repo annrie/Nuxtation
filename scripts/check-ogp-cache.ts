@@ -27,7 +27,7 @@
  *   3リポすべてに同じ変更を適用すること（同期を強制する仕組みは無い）。
  */
 
-import type { Source } from './ogp-link-cards'
+import type { Source } from './ogp-link-cards.ts'
 import process from 'node:process'
 import {
   CACHE_PATH,
@@ -37,7 +37,7 @@ import {
   git,
   isReservedHost,
   readSource,
-} from './ogp-link-cards'
+} from './ogp-link-cards.ts'
 
 /**
  * `--staged` はステージ（git index）の内容を検査する。コミット時に使う。

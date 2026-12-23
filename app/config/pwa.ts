@@ -1,6 +1,6 @@
 import type { ModuleOptions } from '@vite-pwa/nuxt'
 import process from 'node:process'
-import { SiteDescription, SiteName } from '../logic/constants'
+import { SiteDescription, SiteName } from '../logic/constants.ts'
 
 const scope = '/'
 

@@ -31,7 +31,7 @@ import {
   extractLinkCardUrls,
   findMissingCacheEntries,
   isReservedHost,
-} from '../scripts/ogp-link-cards'
+} from '../scripts/ogp-link-cards.ts'
 
 /** コードフェンスをテンプレートリテラル内に直接書くと閉じてしまうので定数にする。 */
 const FENCE = '```'

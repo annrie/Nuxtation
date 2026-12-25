@@ -350,9 +350,10 @@ export default defineNuxtConfig({
     },
   },
 
+  // 本番のソースマップには元のコードが入り、そのまま公開されてしまう。開発中だけ出す
   sourcemap: {
     server: false,
-    client: true,
+    client: isDev,
   },
 
   devServer: {

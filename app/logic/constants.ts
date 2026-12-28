@@ -3,7 +3,7 @@ export const SiteDescription = 'Nuxt 4で構築したブログサイト'
 export const ogTitle = 'annrie\'s Nuxtation'
 export const twitterDescription = 'Nuxt 4で構築したブログサイト'
 export const twitterCard = 'summary_large_image'
-export const twitterImage = 'https://nuxtation.imgix.net/ogp.png'
+export const twitterImage = 'https://nuxtation.imgix.net/ogp-night.jpg'
 export const twitterSite = '@muraie_jin'
 /**
  * サイトの正規オリジン。**末尾スラッシュを付けない。**
@@ -19,8 +19,10 @@ export const SiteUrl = 'https://nuxtation.vercel.app'
 export const MySite = `${SiteUrl}/`
 /** imgix の配信元。**末尾スラッシュ付き。** URL を組み立てるときは app/utils/imgix.ts の buildImgixUrl を使う */
 export const ImgixBaseUrl = 'https://nuxtation.imgix.net/'
+/** 専用の画像が無いページの og:image の背景（元は public/img/、配信は imgix） */
+export const SiteOgImagePath = 'ogp-night.jpg'
 export const SiteLanguage = 'ja'
-export const SiteImage = 'https://nuxtation.imgix.net/ogp.png'
+export const SiteImage = 'https://nuxtation.imgix.net/ogp-night.jpg'
 export const SiteLogo = '/icon.png'
 export const SameAs = [
   'https://x.com/muraie_jin',

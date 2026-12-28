@@ -115,9 +115,7 @@ function goToPage(page: number) {
 const title = 'All Blog Posts'
 const description = 'Here\'s a list of all my blog posts'
 
-const encoded1 = computed(() => {
-  return encodeBase64WithPercent(title)
-})
+const ogImageUrl = buildSiteOgImageUrl(title)
 
 useSeoMeta({
   title: () => `All Blog Posts - Page ${currentPage.value}`,
@@ -125,13 +123,11 @@ useSeoMeta({
   ogType: () => 'article',
   ogUrl: () => `${SiteUrl}/blog`,
   ogDescription: () => description,
-  ogImage: () =>
-    `https://nuxtation.imgix.net/ogp.png?txt64=${encoded1.value}&txt-size=62&txt-color=blue&txt-shad=4&txt-align=middle,center&txt-font=Hiragino%20Sans%20W6&auto=format,compress&fit=cover&blur=50`,
+  ogImage: () => ogImageUrl,
   twitterCard: 'summary_large_image',
   twitterTitle: () => `All Blog Posts - Page ${currentPage.value}`,
   twitterDescription: () => description,
-  twitterImage: () =>
-    `https://nuxtation.imgix.net/ogp.png?txt64=${encoded1.value}&txt-size=62&txt-color=blue&txt-shad=4&txt-align=middle,center&txt-font=Hiragino%20Sans%20W6&auto=format,compress&fit=cover&blur=50`,
+  twitterImage: () => ogImageUrl,
 })
 
 useSchemaOrg([

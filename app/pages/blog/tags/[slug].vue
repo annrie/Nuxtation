@@ -57,11 +57,7 @@ const tagOptions = computed(() => {
 const title = computed(() => `Blog Posts on ${slug.value.toUpperCase()}`)
 const description = computed(() => `Here's a list of all my blog posts with the ${slug.value.toUpperCase()} tag`)
 
-const encoded1 = computed(() => {
-  if (!title.value)
-    return ''
-  return encodeBase64WithPercent(title.value)
-})
+const ogImageUrl = computed(() => buildSiteOgImageUrl(title.value))
 
 useHead({
   title: title.value,
@@ -75,13 +71,11 @@ useSeoMeta({
   ogUrl: () => `${SiteUrl}${route.path}`,
   ogTitle: () => title.value,
   ogDescription: () => description.value,
-  ogImage: () =>
-    `https://nuxtation.imgix.net/ogp.png?txt64=${encoded1.value}&txt-size=62&txt-color=blue&txt-shad=4&txt-align=middle,center&txt-font=Hiragino%20Sans%20W6&auto=format,compress&fit=cover&blur=50`,
+  ogImage: () => ogImageUrl.value,
   twitterCard: 'summary_large_image',
   twitterTitle: () => title.value,
   twitterDescription: () => description.value,
-  twitterImage: () =>
-    `https://nuxtation.imgix.net/ogp.png?txt64=${encoded1.value}&txt-size=62&txt-color=blue&txt-shad=4&txt-align=middle,center&txt-font=Hiragino%20Sans%20W6&auto=format,compress&fit=cover&blur=50`,
+  twitterImage: () => ogImageUrl.value,
 })
 
 useSchemaOrg([

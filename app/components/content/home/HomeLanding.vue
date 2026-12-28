@@ -78,9 +78,7 @@ const recentArticles = computed(() => blogCollection.value.slice(1))
 const title = 'Nuxtation'
 const description = 'annrie\'s Blog Site'
 
-const encoded1 = computed(() => {
-  return encodeBase64WithPercent(title)
-})
+const ogImageUrl = buildSiteOgImageUrl(title, 96)
 
 useHead({
   title: `${title}`,
@@ -92,11 +90,11 @@ useSeoMeta({
   ogType: () => 'website',
   ogUrl: () => MySite,
   ogDescription: () => description,
-  ogImage: () => `https://nuxtation.imgix.net/ogp.png?txt64=${encoded1.value}&txt-size=62&txt-color=blue&txt-shad=4&txt-align=middle,center&txt-font=Hiragino%20Sans%20W6&auto=format,compress&fit=cover&blur=50`,
+  ogImage: () => ogImageUrl,
   twitterCard: 'summary_large_image',
   twitterTitle: () => `${title}`,
   twitterDescription: () => description,
-  twitterImage: () => `https://nuxtation.imgix.net/ogp.png?txt64=${encoded1.value}&txt-size=62&txt-color=blue&txt-shad=4&txt-align=middle,center&txt-font=Hiragino%20Sans%20W6&auto=format,compress&fit=cover&blur=50`,
+  twitterImage: () => ogImageUrl,
 })
 
 // 生の `@type: 'WebSite'` だと、nuxt-schema-org が出す #website とは別のノードになり WebSite が2つ出る。

@@ -22,8 +22,8 @@ const canonical = computed(() => {
 const description = ref('Nuxt.js, Vue.jsについての記事及び作家山田正紀の著作の紹介をしているサイトです。 - Phantomoon Annex')
 const ogTitle = ref('Nuxtation')
 const twitterDescription = ref('Nuxt.js, Vue.jsについての記事及び作家山田正紀の著作の紹介をしているサイトです。')
-const twitterCard = ref('https://nuxtation.imgix.net/ogp.png')
-const twitterImage = ref('https://nuxtation.imgix.net/ogp.png')
+// 専用の画像が無いページ（お問い合わせなど）の既定値。トップページと同じ画像になる
+const ogImageUrl = buildSiteOgImageUrl(ogTitle.value, 96)
 const siteName = ref('Nuxtation')
 const ogLocale = ref('ja_JP')
 const appleMobileWebAppStatusBarStyle = 'black-translucent'
@@ -70,7 +70,7 @@ useHead({
     },
     {
       property: 'og:image',
-      content: twitterCard,
+      content: ogImageUrl,
     },
     { name: 'twitter:site', content: '@muraie_jin' },
     { name: 'twitter:card', content: 'summary_large_image' },
@@ -84,7 +84,7 @@ useHead({
     },
     {
       name: 'twitter:image',
-      content: twitterCard,
+      content: ogImageUrl,
     },
   ],
 })
@@ -93,15 +93,13 @@ useSeoMeta({
   description: () => `${description.value}`,
   twitterTitle: () => `${ogTitle.value}`,
   twitterDescription: () => `${twitterDescription.value}`,
-  twitterImage: () =>
-    `${twitterImage.value}?txt=${ogTitle.value}&txt-size=62&txt-color=blue&txt-shad=10&txt-align=middle,center&txt-font=Hiragino%20Sans%20W6&fit=crop&blur=80&auto=format,compress`,
+  twitterImage: () => ogImageUrl,
   ogSiteName: () => `${siteName.value}`,
   ogTitle: () => `${ogTitle.value}`,
   ogDescription: () => `${description.value}`,
   ogType: () => 'website',
   ogLocale: () => `${ogLocale.value}`,
-  ogImage: () =>
-    `${twitterImage.value}?txt=${ogTitle.value}&txt-size=62&txt-color=blue&txt-shad=10&txt-align=middle,center&txt-font=Hiragino%20Sans%20W6&fit=crop&blur=80&auto=format,compress`,
+  ogImage: () => ogImageUrl,
   ogImageWidth: () => 1280,
   ogImageHeight: () => 640,
   appleMobileWebAppStatusBarStyle,

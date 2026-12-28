@@ -1,4 +1,5 @@
-import { ImgixBaseUrl } from '~/logic/constants'
+import { encodeBase64WithPercent } from '~/composables/useBase64'
+import { ImgixBaseUrl, SiteOgImagePath } from '~/logic/constants'
 
 /**
  * imgix の画像の指定（記事の frontmatter の img など）を、パスとパラメータに分ける。
@@ -31,4 +32,23 @@ export function buildImgixUrl(src: string, extra: Record<string, string | number
     ...Object.fromEntries(Object.entries(extra).map(([key, value]) => [key, String(value)])),
   }).toString()
   return `${ImgixBaseUrl}${path}${query ? `?${query}` : ''}`
+}
+
+/**
+ * 専用の画像が無いページの og:image を組み立てる。夜空の背景に、題を白い文字で載せる。
+ * 背景の月は、文字（上下の中央）より上に来るように切り抜いてある。文字を大きくしたり 2 行にしたりするときは重なりを確かめる
+ * @param title - 画像に載せる題
+ * @param txtSize - 文字の大きさ（px）。サイト名だけを載せるときは 96 にする
+ * @returns imgix の URL
+ */
+export function buildSiteOgImageUrl(title: string, txtSize = 62): string {
+  return buildImgixUrl(SiteOgImagePath, {
+    'txt64': encodeBase64WithPercent(title),
+    'txt-size': txtSize,
+    'txt-color': 'white',
+    'txt-shad': 4,
+    'txt-align': 'middle,center',
+    'txt-font': 'Hiragino Sans W6',
+    'auto': 'format,compress',
+  })
 }

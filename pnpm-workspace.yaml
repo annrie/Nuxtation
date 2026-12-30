@@ -233,7 +233,9 @@ overrides:
   # 2026-11-12: 1.4.3 で 4 件(Ed25519 の小位数公開鍵 GHSA-6889-vf6x-f3g5、TLS クライアントの異常終了 GHSA-w4xr-hqv8-ch44 /
   # GHSA-j8rw-jp99-435v、forge.http の ReDoS GHSA-6cv4-p8m7-4r25)に対応したので ^1.4.3 へ上げた。
   # 2026-12-10: 1.4.4 で GHSA-w73w-hhm4-q25p(マルチプライム RSA 鍵を 2 素数として読む、Low)に対応。
-  node-forge: ^1.4.4
+  # 2026-12-30: 1.6.0 で 9 件(High 3 件: forge.http のホスト名検査 GHSA-9qhm-wq3j-j774、X.509 の name constraints の回避
+  # GHSA-3749-gxg9-4qm7 / GHSA-m29p-c7xq-xwj3)に対応。
+  node-forge: ^1.6.0
   # terser: 2026-12-10 追加。5.51.3 で GHSA-6jpm-p5cq-9q44(入力ソースマップの sourcesContent が漏れる)に対応。
   terser@^5.0.0: ^5.51.3
   # parse5: サロゲートペアの扱いの誤りによる DoS(GHSA-wp8c-jm64-5g84、High、修正 8.1.1)。

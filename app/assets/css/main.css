@@ -51,6 +51,22 @@
   --ui-container: 90rem;
 }
 
+/*
+ * ライトの表示は「light only」と伝える。Nuxt UI は body に color-scheme: light を付けるが、
+ * only が無いと、OS がダークのとき Safari 27.3 の適応型ダークモードがページの色を塗り替える。
+ * ページ全体の明暗は html の指定で決まるので、html にも付ける。
+ * Nuxt UI の指定（base レイヤー）より優先させるため、レイヤーの外に書く。
+ */
+html,
+body {
+  color-scheme: light only;
+}
+
+html.dark,
+html.dark body {
+  color-scheme: dark;
+}
+
 /* ダークモードのコードの色。記事のデータに入っている --shiki-dark-* に切り替える */
 html.dark .shiki span {
   color: var(--shiki-dark) !important;

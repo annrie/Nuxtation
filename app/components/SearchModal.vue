@@ -35,10 +35,12 @@ const files = ref<any[] | null>(null)
 // 全記事の本文取得がクライアント SQLite を占有し、ページ遷移を妨げる。
 // 検索モーダルを開いた時点で初めて一度だけ読み込む。
 let searchDataRequested = false
+const searchDataFailed = ref(false)
 async function ensureSearchData() {
   if (searchDataRequested)
     return
   searchDataRequested = true
+  searchDataFailed.value = false
   try {
     const [sections, docs] = await Promise.all([
       queryCollectionSearchSections('blog' as keyof PageCollections),
@@ -48,10 +50,11 @@ async function ensureSearchData() {
     files.value = docs || []
   }
   catch (error) {
-    // 失敗しても「読み込み中」で固まらないよう空配列で確定させる。
+    // 空配列にすると「検索結果: 0件」と出て、記事が無いように見える。失敗したことを伝え、
+    // 次に検索を開いたときに読み込み直す。
     console.error('[SearchModal] 検索データの読み込みに失敗', error)
-    searchSections.value = []
-    files.value = []
+    searchDataFailed.value = true
+    searchDataRequested = false
   }
 }
 
@@ -452,7 +455,10 @@ watch([files, searchSections], () => {
             </div>
           </div>
           <div v-else class="p-8 text-center">
-            <p class="text-gray-600 dark:text-gray-400">
+            <p v-if="searchDataFailed" role="alert" class="text-gray-600 dark:text-gray-400">
+              検索データを読み込めませんでした。検索を閉じて、もう一度開いてみてください。
+            </p>
+            <p v-else class="text-gray-600 dark:text-gray-400">
               検索データを読み込み中...
             </p>
           </div>

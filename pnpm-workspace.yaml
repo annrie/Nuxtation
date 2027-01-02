@@ -67,7 +67,7 @@ trustPolicyExclude:
   - undici-types
 
 overrides:
-  '@nuxt/content': 3.17.0
+  '@nuxt/content': 3.17.1
   # セキュリティ: Snyk指摘のcritical対応 (handlebars: JS注入, shell-quote: エスケープ不備)
   # 以下は pnpm audit(npm advisory DB) 由来。いずれも同一メジャー内のパッチ
   # 更新で解決するため、メジャーを跨がないようレンジを区切って指定する。
